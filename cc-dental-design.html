@@ -1,0 +1,362 @@
+
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CC Dental Design — Individuelle Zahnlösungen</title>
+<style>
+  :root {
+    --ink:#292d35; --ink-60:rgba(41,45,53,.6); --ink-20:rgba(41,45,53,.2);
+    --ink-10:rgba(41,45,53,.1); --ink-03:rgba(41,45,53,.03);
+    --white:#fff; --white-50:rgba(255,255,255,.5); --white-40:rgba(255,255,255,.4);
+    --white-30:rgba(255,255,255,.3); --white-20:rgba(255,255,255,.2);
+    --white-10:rgba(255,255,255,.1); --white-05:rgba(255,255,255,.05);
+    --navy:#081f40;
+    --grad-blue:linear-gradient(254.429deg,rgb(1,18,40) 0%,rgb(41,109,170) 100%);
+    --font:'Helvetica Neue','Helvetica','Arial',sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{font-size:min(calc(100vw / 90),18px)}
+  body{background:var(--white);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+  img,svg{display:block;max-width:none}
+  a{color:inherit;text-decoration:none}
+  p{text-wrap:pretty}
+  .page-wrapper{position:relative;overflow:clip;width:90rem;margin-inline:auto;background:var(--white)}
+  .section{position:relative;width:100%}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.375rem;padding:.875rem 1.5rem;border:1px solid var(--white-20);border-radius:6.25rem;font-weight:500;font-size:1rem;letter-spacing:-.02em;line-height:normal;white-space:nowrap;backdrop-filter:blur(6.25rem);filter:drop-shadow(5px 14px 15px rgba(0,0,0,.06));cursor:pointer}
+  .btn--light{background-image:linear-gradient(249.831deg,rgb(255,255,255) 0%,rgb(250,250,250) 100%);color:var(--ink)}
+  .btn--blue{background-image:var(--grad-blue);color:var(--white)}
+  .btn__icon{width:1.25rem;height:1.25rem;flex-shrink:0}
+  .grain{position:absolute;inset:0;z-index:60;pointer-events:none;mix-blend-mode:soft-light;opacity:.15;background-image:url('assets/imgNoiseGrain1.png');background-size:57.6rem 38.4rem;background-position:top left}
+  .hero{position:relative;width:90rem;height:56.5rem;overflow:clip;background-image:linear-gradient(270deg,rgb(115,164,208) 0%,rgb(9,103,184) 100%)}
+  .hero__img{position:absolute;left:0;top:-8.25rem;width:105.5625rem;height:78.8125rem;object-fit:cover;mix-blend-mode:hard-light;pointer-events:none}
+  .hero__glow1{position:absolute;left:50%;top:46.875rem;width:84.1875rem;height:17.8125rem;transform:translateX(-50%) scaleY(-1);mix-blend-mode:soft-light}
+  .hero__glow1 img,.hero__glow2 img{width:100%;height:100%;filter:blur(2.5rem)}
+  .hero__glow2{position:absolute;left:calc(58.33% + .4rem);top:52.0625rem;width:84.1875rem;height:5.9375rem;transform:translateX(-50%)}
+  .hero__head{position:absolute;left:3.75rem;top:9.75rem;width:34.8125rem;display:flex;flex-direction:column;gap:1.875rem;align-items:flex-start}
+  .hero__title{width:37.5625rem;font-weight:400;font-size:5.3125rem;line-height:1;letter-spacing:-.01em;color:var(--white)}
+  .hero__title .dim{color:var(--white-50)}
+  .hero__sub{width:30.4375rem;font-weight:500;font-size:1rem;line-height:1.5;letter-spacing:-.02em;color:var(--white-50)}
+  .nav{position:absolute;left:3.75rem;top:1.5rem;width:82.5rem;height:3.8125rem;display:flex;align-items:center;justify-content:flex-end;padding:.75rem .75rem .75rem 1.5rem;background:var(--white-05);border:1px solid var(--white-10);border-radius:6.25rem;backdrop-filter:blur(3.125rem)}
+  .nav__logo{position:absolute;left:1.25rem;top:.625rem;width:8.375rem;height:2.625rem;object-fit:contain;object-position:bottom;pointer-events:none}
+  .nav__links{position:absolute;left:calc(50% + .03rem);top:.6875rem;transform:translateX(-50%);display:flex;gap:.25rem;align-items:center;backdrop-filter:blur(1rem)}
+  .nav__link{display:flex;align-items:center;justify-content:center;gap:.375rem;padding:.5rem .75rem;border-radius:2rem;font-weight:500;font-size:.875rem;line-height:1.5;letter-spacing:-.02em;color:var(--white-50);white-space:nowrap}
+  .nav__chevron{width:1rem;height:1rem;flex-shrink:0}
+  .nav__cta{background:var(--white);border:1px solid var(--white);border-radius:6.25rem;padding:.625rem 1.25rem;backdrop-filter:blur(6.25rem)}
+  .nav__cta p{font-weight:500;font-size:.875rem;letter-spacing:-.02em;line-height:normal;color:var(--ink);white-space:nowrap}
+  .hero__quote{position:absolute;left:3.75rem;top:47.0625rem;width:25.3125rem;display:flex;flex-direction:column;gap:.9375rem;align-items:flex-start}
+  .hero__quote q{display:block;width:26.125rem;font-style:italic;font-weight:400;font-size:1.125rem;line-height:1.2;letter-spacing:-.008em;color:var(--white-50);quotes:none}
+  .hero__quote cite{font-style:normal;font-weight:500;font-size:.875rem;line-height:1.2;letter-spacing:-.008em;color:var(--white)}
+  .hero__cards{position:absolute;left:calc(75% + 3.1875rem);top:calc(50% + 8.9375rem);transform:translateY(-50%);display:flex;flex-direction:column;gap:.75rem}
+  .scard{position:relative;width:15.5625rem;height:15.625rem;border-radius:1rem;overflow:clip;border:1px solid var(--white-20)}
+  .scard--t1{background:rgba(41,45,53,.3);backdrop-filter:blur(.625rem)}
+  .scard--t2{background:rgba(41,45,53,.3);backdrop-filter:blur(1.5625rem)}
+  .scard__media{position:absolute;inset:0}
+  .scard__media img{position:absolute;object-fit:cover;pointer-events:none}
+  .scard__cap{position:absolute;left:-1px;bottom:-1px;width:15.5625rem;display:flex;flex-direction:column;gap:.3125rem;padding:.9375rem;backdrop-filter:blur(1.25rem);background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.5) 100%);overflow:clip}
+  .scard__cap h3{font-weight:500;font-size:1rem;line-height:normal;letter-spacing:-.008em;color:var(--white)}
+  .scard__cap p{font-weight:400;font-size:.6875rem;line-height:1.3;letter-spacing:-.008em;color:var(--white-50)}
+  .scard__badge{position:absolute;top:.6875rem;display:flex;align-items:center;justify-content:center;padding:.625rem;border-radius:3.79rem;background:var(--white-10);border:1px solid var(--white-20);backdrop-filter:blur(3.79rem)}
+  .scard__badge img{width:1.25rem;height:1.25rem}
+  .s-work{background:var(--white);display:flex;flex-direction:column;gap:5rem;align-items:center;justify-content:center;padding:6.25rem 3.75rem;width:90rem;overflow:clip}
+  .s-work__top{display:flex;align-items:flex-start;justify-content:space-between;width:100%}
+  .s-work__kicker{width:18.75rem;font-weight:500;font-size:1rem;line-height:1.5;letter-spacing:-.02em;color:var(--ink-60)}
+  .s-work__head{width:50rem;display:flex;flex-direction:column;gap:1.5rem;align-items:flex-start}
+  .s-work__title{font-weight:400;font-size:4rem;line-height:1.2;letter-spacing:-.01em}
+  .s-work__title .dim{color:var(--ink-20)}
+  .s-work__grid{display:flex;gap:1.25rem;align-items:flex-start}
+  .s-work__cell{position:relative;width:33.125rem;height:21.875rem;border-radius:1rem;overflow:clip;background:#bcbcbc}
+  .s-work__cell img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:cover;pointer-events:none}
+  .s-serv{background:var(--white);display:flex;align-items:flex-start;justify-content:space-between;padding:3.75rem 3.75rem 7.5rem;width:90rem;overflow:clip}
+  .s-serv__left{width:30rem;display:flex;flex-direction:column;gap:5rem;align-items:flex-start}
+  .s-serv__title{width:100%;font-weight:400;font-size:3.75rem;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+  .s-serv__lblk{display:flex;flex-direction:column;gap:1.5rem;align-items:flex-start;width:100%}
+  .s-serv__lead{font-weight:500;font-size:1rem;line-height:1.5;letter-spacing:-.02em;color:var(--ink-60)}
+  .s-serv__right{width:45.375rem;display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+  .s-serv__row{display:flex;gap:1rem;align-items:center;width:100%}
+  .wcard{position:relative;flex:1 0 0;min-width:1px;height:15.625rem;border-radius:1rem;overflow:clip;border:1px solid var(--white-20);background-image:linear-gradient(263.841deg,rgb(1,18,40) 0%,rgb(41,109,170) 100%);backdrop-filter:blur(.625rem)}
+  .wcard__media{position:absolute;inset:0}
+  .wcard__media img{position:absolute;object-fit:cover;pointer-events:none}
+  .wcard__cap{position:absolute;left:-1px;bottom:-1px;width:22.1875rem;display:flex;flex-direction:column;gap:.3125rem;padding:2.5rem 1.25rem 1.25rem;backdrop-filter:blur(.9375rem);overflow:clip;background:linear-gradient(180deg,rgba(8,19,36,0) 0%,rgba(8,19,36,.2) 27.4%,rgba(8,19,36,.9) 100%)}
+  .wcard__cap h3{font-weight:500;font-size:1.5rem;line-height:normal;letter-spacing:-.008em;color:var(--white)}
+  .wcard__cap p{font-weight:500;font-size:.875rem;line-height:1.5;letter-spacing:-.008em;color:var(--white-50)}
+  .wcard__badge{position:absolute;top:.6875rem;right:.75rem;display:flex;align-items:center;justify-content:center;padding:.625rem;border-radius:3.79rem;background:var(--white-10);border:1px solid var(--white-20);backdrop-filter:blur(3.79rem)}
+  .wcard__badge img{width:1.25rem;height:1.25rem}
+  .s-stats{position:relative;background:#a9a9a9;display:flex;align-items:flex-start;justify-content:space-between;padding:3.75rem;width:90rem;overflow:clip}
+  .s-stats__bg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:90.5625rem;height:50.9375rem}
+  .s-stats__bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .s-stats__bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(-90deg,rgba(1,18,40,.6) 0%,rgba(1,18,40,0) 50%,rgba(1,18,40,.6) 100%)}
+  .s-stats__intro{position:relative;align-self:stretch;width:25rem;display:flex;flex-direction:column;justify-content:space-between}
+  .s-stats__title{font-weight:400;font-size:3.75rem;line-height:1.2;letter-spacing:-.01em;color:var(--white)}
+  .s-stats__lead{font-weight:500;font-size:1rem;line-height:1.5;letter-spacing:-.02em;color:var(--white-50)}
+  .s-stats__list{position:relative;display:flex;flex-direction:column;gap:2rem;align-items:flex-start;justify-content:center}
+  .statcard{display:flex;align-items:center;width:17.5rem;height:9.375rem;padding:1.5rem;border-radius:.5rem;overflow:clip;background:rgba(41,45,53,.3);border:2px solid var(--white-10);backdrop-filter:blur(.5rem)}
+  .statcard__inner{display:flex;flex-direction:column;gap:.625rem;align-items:flex-start;width:14.5rem}
+  .statcard__row{display:flex;align-items:flex-start;justify-content:space-between;width:14.5rem}
+  .statcard__num{width:9.375rem;font-weight:400;font-size:3.125rem;line-height:1.2;letter-spacing:-.01em;color:var(--white);font-variant-numeric:tabular-nums}
+  .statcard__ring{width:2.5rem;height:2.5rem;border:1px solid var(--white-30);border-radius:3.125rem;flex-shrink:0}
+  .statcard__label{font-weight:500;font-size:1rem;line-height:1.5;letter-spacing:-.02em;color:var(--white-50)}
+  .s-rev{background:var(--white);display:flex;flex-direction:column;gap:3.75rem;align-items:center;padding:7.5rem 3.75rem;width:90rem;overflow:clip}
+  .s-rev__title{width:62.5rem;font-weight:400;font-size:3.75rem;line-height:1.2;letter-spacing:-.01em;color:var(--ink);text-align:center}
+  .s-rev__rows{display:flex;flex-direction:column;gap:1.25rem;align-items:stretch;width:100%}
+  .s-rev__row{display:flex;gap:1.25rem;align-items:stretch;justify-content:center;width:100%}
+  .rcard{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;width:32.8125rem;height:17.5rem;padding:2rem;border-radius:.5rem;overflow:clip;background:var(--ink-03);border:1px solid var(--ink-10);flex-shrink:0}
+  .rcard--wide{width:32.875rem}
+  .rcard__head{display:flex;gap:.75rem;align-items:center;width:100%}
+  .rcard__av{position:relative;width:3.75rem;height:3.75rem;border-radius:3.125rem;background:var(--white);overflow:clip;flex-shrink:0}
+  .rcard__av img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:cover;pointer-events:none}
+  .rcard__meta{flex:1 0 0;min-width:1px;display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
+  .rcard__name{font-weight:500;font-size:1.25rem;line-height:normal;letter-spacing:-.02em;color:var(--ink)}
+  .rcard__name--reg{font-weight:400}
+  .rcard__stars{display:flex;gap:.25rem;align-items:center}
+  .rcard__stars img{width:1rem;height:1rem}
+  .rcard__quote{font-style:italic;font-weight:500;font-size:1rem;line-height:1.5;letter-spacing:-.02em;color:var(--ink-60)}
+  .s-about{background:var(--white);display:flex;gap:5rem;align-items:center;justify-content:center;padding:7.5rem 3.75rem;width:90rem}
+  .s-about__collage{position:relative;width:38.875rem;height:58.75rem;flex-shrink:0}
+  .s-about__blk{position:absolute;background:var(--ink-10);border-radius:1rem}
+  .s-about__blk--a{left:26.5rem;top:15rem;width:11.75rem;height:25rem}
+  .s-about__blk--b{left:0;top:2.5rem;width:11.75rem;height:20rem}
+  .s-about__photo{position:absolute;left:2rem;top:0;width:34.375rem;height:43.75rem;border-radius:1rem;overflow:clip;background:#d2d2d2}
+  .s-about__photo img{position:absolute;left:calc(50% + 1.375rem);top:50%;transform:translate(-50%,-50%);width:56.5rem;height:45.25rem;object-fit:cover}
+  .s-about__text{width:31.25rem;display:flex;flex-direction:column;gap:2.5rem;align-items:flex-start}
+  .s-about__tblk{display:flex;flex-direction:column;gap:1.25rem;align-items:flex-start;width:100%}
+  .s-about__title{font-weight:400;font-size:3.75rem;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+  .s-about__body{font-weight:500;font-size:1rem;line-height:1.5;letter-spacing:-.02em;color:var(--ink-60)}
+  .s-cta{position:relative;background:var(--white);display:flex;gap:3.75rem;align-items:center;justify-content:center;padding:3.75rem 1.25rem 1.25rem;width:90rem}
+  .s-cta__glow{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
+  .s-cta__glow--a{top:-3.1875rem;width:94.5rem;height:45rem}
+  .s-cta__glow--b{top:2rem;width:94.5rem;height:25.3125rem;mix-blend-mode:plus-lighter}
+  .s-cta__glow img{width:100%;height:100%;filter:blur(2.5rem)}
+  .s-cta__card{position:relative;flex:1 0 0;min-width:1px;height:40.25rem;display:flex;flex-direction:column;gap:.625rem;align-items:flex-start;justify-content:center;padding:.625rem 2.5rem;border-radius:1rem;overflow:clip;border:2px solid var(--white-20);background-image:linear-gradient(180deg,#031228 0%,#2c71b1 100%)}
+  .s-cta__vignette{position:absolute;left:-2px;top:-2px;width:53.125rem;height:40.25rem;background-image:linear-gradient(270deg,rgba(6,44,93,0) 0%,rgba(6,44,93,.8) 100%)}
+  .s-cta__photo{position:absolute;left:35.125rem;top:-.625rem;width:58.65rem;height:48.84rem;display:flex;align-items:center;justify-content:center}
+  .s-cta__photo .rot{transform:rotate(-12.82deg)}
+  .s-cta__photo img{width:51.41rem;height:38.39rem;object-fit:cover;pointer-events:none}
+  .s-cta__glow-in{position:absolute;left:50%;transform:translateX(-50%) scaleY(-1);top:8.625rem;width:93.1875rem;height:48.375rem;mix-blend-mode:soft-light}
+  .s-cta__glow-in2{position:absolute;left:50%;transform:translateX(-50%);top:38rem;width:97.5rem;height:14.5rem}
+  .s-cta__glow-in img,.s-cta__glow-in2 img{width:100%;height:100%;filter:blur(1.875rem)}
+  .s-cta__content{position:relative;z-index:2;display:flex;flex-direction:column;gap:2.5rem;align-items:flex-start}
+  .s-cta__tblk{display:flex;flex-direction:column;gap:1.25rem;align-items:flex-start;width:44.1875rem}
+  .s-cta__title{width:41.4375rem;font-weight:400;font-size:5rem;line-height:1;letter-spacing:-.01em;color:var(--white)}
+  .s-cta__sub{width:38.9375rem;font-weight:500;font-size:1rem;line-height:1.5;letter-spacing:-.02em;color:var(--white-50)}
+  .s-foot{position:relative;background:var(--navy);display:flex;flex-direction:column;gap:5rem;align-items:flex-start;padding:5rem 3.75rem 2.5rem;width:90rem;overflow:clip}
+  .s-foot__wm{position:absolute;right:-26.25rem;top:calc(50% + 7.875rem);transform:translateY(-50%);width:56.875rem;height:31.25rem;opacity:.1;object-fit:cover;object-position:bottom;pointer-events:none}
+  .s-foot__top{position:relative;display:flex;align-items:flex-end;justify-content:space-between;width:82.5rem}
+  .s-foot__logo{width:20.125rem;height:6.25rem;object-fit:contain;object-position:bottom;pointer-events:none}
+  .s-foot__social{display:flex;gap:1.5rem;align-items:center}
+  .s-foot__social img{width:2rem;height:2rem}
+  .s-foot__rule{position:relative;width:100%;height:1px;background:var(--white-10)}
+  .s-foot__cols{position:relative;display:flex;gap:12.5rem;align-items:flex-start;width:100%;font-weight:500;font-size:.875rem;letter-spacing:-.01em;white-space:nowrap}
+  .s-foot__col{display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+  .s-foot__col h4{font-weight:500;line-height:1.2;color:var(--white-40)}
+  .s-foot__col ul{list-style:none;display:flex;flex-direction:column;gap:.75rem;align-items:flex-start;color:var(--white)}
+  .s-foot__col li{line-height:1.2;cursor:pointer}
+  .s-foot__bottom{position:relative;display:flex;align-items:flex-end;justify-content:space-between;width:82.5rem;font-weight:500;font-size:.875rem;letter-spacing:-.01em;white-space:nowrap}
+  .s-foot__copy{color:var(--white-40);line-height:1.2}
+  .s-foot__legal{display:flex;gap:1.875rem;align-items:center;justify-content:center;color:var(--white);line-height:1.2}
+  .heading .split-line{display:block;overflow:hidden;padding-bottom:.08em}
+  @media (prefers-reduced-motion:reduce){.heading > *{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+  <main class="main-wrapper">
+    <section class="section hero" data-screen-label="01 Hero">
+      <img class="hero__img" src="assets/imgImage90.png" alt="" />
+      <div class="hero__glow1"><img src="assets/imgEllipse8.svg" alt="" /></div>
+      <div class="hero__glow2"><img src="assets/imgEllipse10.svg" alt="" /></div>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <img class="nav__logo" src="assets/imgImgi1CcDentaldesign11.png" alt="CC Dental Design" />
+        <div class="nav__links">
+          <a class="nav__link" href="#leistungen">Leistungen<img class="nav__chevron" src="assets/imgFrame1.svg" alt="" /></a>
+          <a class="nav__link" href="#digitale">Digitale Zahntechnik</a>
+          <a class="nav__link" href="#labor">Über unser Labor</a>
+          <a class="nav__link" href="#abholservice">Abholservice</a>
+        </div>
+        <div class="nav__cta"><p>Jetzt anfragen</p></div>
+      </nav>
+      <div class="hero__head">
+        <h1 class="hero__title heading"><span class="dim">Individuelle</span><br />Zahnlösungen.</h1>
+        <p class="hero__sub">Ein Dentallabor an der Schnittstelle von CAD/CAM und Zahntechnik-Handwerk. Jede Arbeit auf den Patient zugeschnitten, in direkter Abstimmung mit der Praxis.</p>
+        <a class="btn btn--light" href="#leistungen">Leistungen entdecken<img class="btn__icon" src="assets/imgFrame.svg" alt="" /></a>
+      </div>
+      <div class="hero__quote">
+        <q>„Ich habe selten ein Labor erlebt, das Vollkeramik so konsequent auf Restaurations-Niveau bringt. Von der Schichtung bis zur Glasur merkt man jedes Detail."</q>
+        <cite>Dr. Plieder, Zahnarzt Troisdorf</cite>
+      </div>
+      <div class="hero__cards">
+        <article class="scard scard--t1">
+          <div class="scard__media"><img src="assets/imgImage91.png" alt="Veneers" style="left:-7.81rem;top:-4.2775rem;width:27.9325rem;height:20.8125rem;transform:rotate(-9.75deg);transform-origin:center;" /></div>
+          <div class="scard__cap"><h3>Veneers</h3><p>Hauchdünne Vollkeramik-Schalen, individuell geschichtet auf Form, Farbe und Lichtverhalten der natürlichen Zähne.</p></div>
+          <div class="scard__badge" style="left:12.25rem;"><img src="assets/imgGroup39500.svg" alt="" /></div>
+        </article>
+        <article class="scard scard--t2">
+          <div class="scard__media"><img src="assets/imgImage92.png" alt="Smile-Design" style="left:-4.3125rem;top:-1.6875rem;width:24.125rem;height:18.0625rem;" /></div>
+          <div class="scard__cap"><h3>Smile-Design</h3><p>Digitale Visualisierung des Endergebnisses, bevor der erste Schliff fällt. Der Patient entscheidet mit, statt zu hoffen.</p></div>
+          <div class="scard__badge" style="left:12.25rem;"><img src="assets/imgGroup39501.svg" alt="" /></div>
+        </article>
+      </div>
+    </section>
+    <section class="section s-work" id="digitale" data-screen-label="02 Workflow">
+      <div class="s-work__top">
+        <p class="s-work__kicker">Zuverlässige digitale Workflows für moderne Zahnarztpraxen</p>
+        <div class="s-work__head">
+          <h2 class="s-work__title heading"><span>Fortschrittliches digitales Zahndesign </span><span class="dim">für konsistente, hochwertige Ergebnisse</span></h2>
+          <a class="btn btn--blue" href="#kontakt">Jetzt anfragen<img class="btn__icon" src="assets/imgFrame2.svg" alt="" /></a>
+        </div>
+      </div>
+      <div class="s-work__grid">
+        <figure class="s-work__cell"><img src="assets/imgImage111.png" alt="" style="width:36.75rem;height:21.875rem;" /></figure>
+        <figure class="s-work__cell"><img src="assets/imgImage109.png" alt="" style="width:33.125rem;height:22.125rem;" /></figure>
+        <figure class="s-work__cell"><img src="assets/imgImage110.png" alt="" style="width:38rem;height:22.5625rem;top:calc(50% + 0.03rem);" /></figure>
+      </div>
+    </section>
+    <section class="section s-serv" id="leistungen" data-screen-label="03 Leistungen">
+      <div class="s-serv__left">
+        <h2 class="s-serv__title heading">Zahntechnische Lösungen</h2>
+        <div class="s-serv__lblk">
+          <p class="s-serv__lead">Unsere Leistungen verbinden digitale Workflows mit handwerklicher Präzision, um zuverlässige und hochwertige Ergebnisse für jede Versorgung zu liefern.</p>
+          <a class="btn btn--blue" href="#leistungen">Mehr Details zu Leistungen<img class="btn__icon" src="assets/imgFrame2.svg" alt="" /></a>
+        </div>
+      </div>
+      <div class="s-serv__right">
+        <div class="s-serv__row">
+          <article class="wcard"><div class="wcard__media"><img src="assets/imgImage91.png" alt="Veneers" style="left:-5.94rem;top:-7.5rem;width:27.9325rem;height:20.8125rem;transform:rotate(-16.44deg);transform-origin:center;" /></div><div class="wcard__cap"><h3>Veneers</h3><p>Hochpräzise keramische Verblendschalen mit natürlicher Ästhetik.</p></div><div class="wcard__badge"><img src="assets/imgGroup39500.svg" alt="" /></div></article>
+          <article class="wcard"><div class="wcard__media"><img src="assets/imgImage117.png" alt="Kronen" style="left:4.4375rem;top:0.1875rem;width:15.375rem;height:14.125rem;object-position:bottom;" /></div><div class="wcard__cap"><h3>Kronen</h3><p>Langlebige und ästhetische Versorgungen für höchste Ansprüche.</p></div><div class="wcard__badge"><img src="assets/imgGroup39500.svg" alt="" /></div></article>
+        </div>
+        <div class="s-serv__row">
+          <article class="wcard"><div class="wcard__media"><img src="assets/imgImage118.png" alt="Brücken" style="left:-2.75rem;top:-4.5625rem;width:26.073rem;height:19.4678rem;transform:rotate(4.82deg);transform-origin:center;" /></div><div class="wcard__cap"><h3>Brücken</h3><p>Hochpräzise keramische Verblendschalen mit natürlicher Ästhetik.</p></div><div class="wcard__badge"><img src="assets/imgGroup39502.svg" alt="" /></div></article>
+          <article class="wcard"><div class="wcard__media"><img src="assets/imgImage119.png" alt="Implantatversorgung" style="left:-2.25rem;top:-3.875rem;width:25.625rem;height:19.125rem;" /></div><div class="wcard__cap"><h3>Implantatversorgung</h3><p>Hochpräzise keramische Verblendschalen mit natürlicher Ästhetik.</p></div><div class="wcard__badge"><img src="assets/imgGroup39502.svg" alt="" /></div></article>
+        </div>
+        <div class="s-serv__row">
+          <article class="wcard"><div class="wcard__media"><img src="assets/imgImage92.png" alt="Digitale Planung" style="left:-2.4375rem;top:-4.125rem;width:27rem;height:20.125rem;" /></div><div class="wcard__cap"><h3>Digitale Planung</h3><p>Hochpräzise keramische Verblendschalen mit natürlicher Ästhetik.</p></div><div class="wcard__badge"><img src="assets/imgGroup39502.svg" alt="" /></div></article>
+          <article class="wcard"><div class="wcard__media"><img src="assets/imgImage120.png" alt="Individuelle Arbeiten" style="left:-1.0425rem;top:-3.7425rem;width:22.625rem;height:16.875rem;transform:rotate(-5.59deg);transform-origin:center;" /></div><div class="wcard__cap"><h3>Individuelle Arbeiten</h3><p>Hochpräzise keramische Verblendschalen mit natürlicher Ästhetik.</p></div><div class="wcard__badge"><img src="assets/imgGroup39502.svg" alt="" /></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section s-stats" id="labor" data-screen-label="04 Vorteile">
+      <div class="s-stats__bg"><img src="assets/imgImage112.png" alt="" /></div>
+      <div class="s-stats__intro">
+        <h2 class="s-stats__title heading">Was uns auszeichnet</h2>
+        <p class="s-stats__lead">Digitale Prozesse und zahntechnische Präzision ermöglichen konstante Qualität und verlässliche Ergebnisse für jede Versorgung.</p>
+      </div>
+      <div class="s-stats__list" id="countup">
+        <article class="statcard"><div class="statcard__inner"><div class="statcard__row"><div class="statcard__num" data-count="100" data-suffix="%">0%</div><div class="statcard__ring"></div></div><div class="statcard__label">Digitale Prozesskette</div></div></article>
+        <article class="statcard"><div class="statcard__inner"><div class="statcard__row"><div class="statcard__num" data-count="98" data-suffix="%">0%</div><div class="statcard__ring"></div></div><div class="statcard__label">Präzision in der Umsetzung</div></div></article>
+        <article class="statcard"><div class="statcard__inner"><div class="statcard__row"><div class="statcard__num" data-count="95" data-suffix="%">0%</div><div class="statcard__ring"></div></div><div class="statcard__label">Termintreue Lieferung</div></div></article>
+        <article class="statcard"><div class="statcard__inner"><div class="statcard__row"><div class="statcard__num" data-count="100" data-suffix="%">0%</div><div class="statcard__ring"></div></div><div class="statcard__label">Fokus auf Zusammenarbeit</div></div></article>
+      </div>
+    </section>
+    <section class="section s-rev" data-screen-label="05 Referenzen">
+      <h2 class="s-rev__title heading">Das sagen unsere Partner-Praxen</h2>
+      <div class="s-rev__rows">
+        <div class="s-rev__row">
+          <article class="rcard rcard--wide"><div class="rcard__head"><div class="rcard__av"><img src="assets/imgImage115.png" alt="" style="width:5.125rem;height:3.875rem;" /></div><div class="rcard__meta"><div class="rcard__name">Dr. Fischer</div><div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div></div></div><p class="rcard__quote">„Die Passgenauigkeit und die gleichbleibend hohe Qualität sorgen dafür, dass wir uns bei jedem Fall auf die Ergebnisse verlassen können.“</p></article>
+          <article class="rcard"><div class="rcard__head"><div class="rcard__av"><img src="assets/imgImage114.png" alt="" style="width:5.625rem;height:3.75rem;left:calc(50% + 0.03rem);" /></div><div class="rcard__meta"><div class="rcard__name">Dr. Müller</div><div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div></div></div><p class="rcard__quote">„Die Zusammenarbeit ist durchgehend effizient und die Ergebnisse überzeugen mit konstanter Qualität auf höchstem Niveau. Besonders die Präzision macht den Unterschied im Alltag.“</p></article>
+          <article class="rcard"><div class="rcard__head"><div class="rcard__av"><img src="assets/imgImage116.png" alt="" style="width:5.125rem;height:3.875rem;" /></div><div class="rcard__meta"><div class="rcard__name">Dr. Alexa</div><div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div></div></div><p class="rcard__quote">„Dank der digitalen Planung gewinnen wir nicht nur wertvolle Zeit, sondern erhalten auch äußerst präzise und verlässliche Ergebnisse für jede einzelne Versorgung.“</p></article>
+        </div>
+        <div class="s-rev__row">
+          <article class="rcard"><div class="rcard__head"><div class="rcard__av"></div><div class="rcard__meta"><div class="rcard__name rcard__name--reg">Dr. Müller</div><div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div></div></div><p class="rcard__quote">„Zuverlässige Kommunikation, klare Prozesse und eine schnelle Umsetzung machen die Zusammenarbeit besonders angenehm und planbar für unsere Praxis.“</p></article>
+          <article class="rcard"><div class="rcard__head"><div class="rcard__av"><img src="assets/imgImage115.png" alt="" style="width:5.125rem;height:3.875rem;" /></div><div class="rcard__meta"><div class="rcard__name">Praxis Dr. Klein</div><div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div></div></div><p class="rcard__quote">„Vom Abholservice bis zur fertigen Arbeit läuft alles strukturiert und reibungslos. Die Abläufe sind klar definiert und jederzeit nachvollziehbar.“</p></article>
+          <article class="rcard"><div class="rcard__head"><div class="rcard__av"><img src="assets/imgImage115.png" alt="" style="width:5.125rem;height:3.875rem;" /></div><div class="rcard__meta"><div class="rcard__name">Dr. Schneider</div><div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div></div></div><p class="rcard__quote">„Die digitale Planung spart uns spürbar Zeit und sorgt gleichzeitig für sehr präzise und zuverlässige Ergebnisse bei jeder einzelnen Versorgung.“</p></article>
+          <article class="rcard"><div class="rcard__head"><div class="rcard__av"><img src="assets/imgImage121.png" alt="" style="width:5.125rem;height:3.875rem;" /></div><div class="rcard__meta"><div class="rcard__name">Dr. Zania</div><div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div></div></div><p class="rcard__quote">„Durch die digitale Planung sparen wir nicht nur Zeit, sondern erzielen auch äußerst präzise und zuverlässige Ergebnisse in jeder Phase der Versorgung.“</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section s-about" id="abholservice" data-screen-label="06 Über uns">
+      <div class="s-about__collage">
+        <div class="s-about__blk s-about__blk--a"></div>
+        <div class="s-about__blk s-about__blk--b"></div>
+        <div class="s-about__photo"><img src="assets/imgImage122.png" alt="" /></div>
+      </div>
+      <div class="s-about__text">
+        <div class="s-about__tblk">
+          <h2 class="s-about__title heading">CC Dental Design </h2>
+          <p class="s-about__body">Als modernes Dentallabor verbinden wir digitale Technologien mit handwerklicher Expertise, um präzise und zuverlässige Ergebnisse für Zahnarztpraxen zu liefern. Unser Fokus liegt auf Qualität, Effizienz und einer partnerschaftlichen Zusammenarbeit.</p>
+        </div>
+        <a class="btn btn--blue" href="#labor">Mehr über uns<img class="btn__icon" src="assets/imgFrame2.svg" alt="" /></a>
+      </div>
+    </section>
+    <section class="section s-cta" id="kontakt" data-screen-label="07 CTA">
+      <div class="s-cta__glow s-cta__glow--a"><img src="assets/imgEllipse11.svg" alt="" /></div>
+      <div class="s-cta__glow s-cta__glow--b"><img src="assets/imgEllipse12.svg" alt="" /></div>
+      <div class="s-cta__card">
+        <div class="s-cta__photo"><div class="rot"><img src="assets/imgImage92.png" alt="" /></div></div>
+        <div class="s-cta__glow-in"><img src="assets/imgEllipse9.svg" alt="" /></div>
+        <div class="s-cta__glow-in2"><img src="assets/imgEllipse13.svg" alt="" /></div>
+        <div class="s-cta__vignette"></div>
+        <div class="s-cta__content">
+          <div class="s-cta__tblk">
+            <h2 class="s-cta__title heading">Starten Sie Ihr nächstes Projekt.</h2>
+            <p class="s-cta__sub">Senden Sie uns Ihren Fall oder kontaktieren Sie unser Team für eine direkte Abstimmung und zuverlässige Ergebnisse.</p>
+          </div>
+          <a class="btn btn--light" href="#kontakt">Jetzt anfragen<img class="btn__icon" src="assets/imgFrame.svg" alt="" /></a>
+        </div>
+      </div>
+    </section>
+    <footer class="section s-foot" data-screen-label="08 Footer">
+      <img class="s-foot__wm" src="assets/imgImgi1CcDentaldesign12.png" alt="" />
+      <div class="s-foot__top">
+        <img class="s-foot__logo" src="assets/imgImgi1CcDentaldesign11.png" alt="CC Dental Design" />
+        <div class="s-foot__social">
+          <img src="assets/imgFrame4.svg" alt="Instagram" />
+          <img src="assets/imgFrame5.svg" alt="LinkedIn" />
+          <img src="assets/imgFrame6.svg" alt="E-Mail" />
+        </div>
+      </div>
+      <div class="s-foot__rule"></div>
+      <div class="s-foot__cols">
+        <div class="s-foot__col"><h4>Navigation</h4><ul><li>Home</li><li>Leistungen</li><li>Digitale Zahntechnik</li><li>Abholservice</li><li>Kontakt</li></ul></div>
+        <div class="s-foot__col"><h4>Leistungen</h4><ul><li>Veneers</li><li>Kronen</li><li>Brücken</li><li>Implantatversorgung</li><li>Digitale Planung</li><li>Individuelle Arbeiten</li></ul></div>
+        <div class="s-foot__col"><h4>Unternehmen</h4><ul><li>Über uns</li><li>Unsere Arbeitsweise</li><li>Qualitätsanspruch</li></ul></div>
+      </div>
+      <div class="s-foot__bottom">
+        <div class="s-foot__copy">©2025 CC Dental Design. Alle Rechte vorbehalten.</div>
+        <div class="s-foot__legal"><span>Datenschutz</span><span>Impressum</span></div>
+      </div>
+    </footer>
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  if (!reduce && window.SplitText) {
+    gsap.utils.toArray('.heading').forEach(function (heading) {
+      SplitText.create(heading, {
+        type: 'words,lines', autoSplit: true, linesClass: 'split-line',
+        onSplit: function (self) {
+          self.lines.forEach(function (line) {
+            gsap.set(line, { display: 'block', overflow: 'hidden', paddingBottom: '0.08em' });
+          });
+          return gsap.from(self.words, {
+            yPercent: 110, duration: 0.8, stagger: 0.1, ease: 'expo.out',
+            scrollTrigger: { trigger: heading, start: 'top 85%', once: true }
+          });
+        }
+      });
+    });
+  }
+  gsap.utils.toArray('#countup .statcard__num').forEach(function (el) {
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    var suffix = el.getAttribute('data-suffix') || '';
+    if (reduce) { el.textContent = target + suffix; return; }
+    var obj = { v: 0 };
+    gsap.to(obj, {
+      v: target, duration: 1.6, ease: 'power2.out',
+      scrollTrigger: { trigger: '#countup', start: 'top 80%', once: true },
+      onUpdate: function () { el.textContent = Math.round(obj.v) + suffix; },
+      onComplete: function () { el.textContent = target + suffix; }
+    });
+  });
+  window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>40H_CC Dental — Lumos build harness (node 188-253)</title>
+
+<!--
+  ============================================================================
+  STATUS: BUILD HARNESS — AWAITING FIGMA SPEC FOR node-id 188-253
+  ============================================================================
+  The real layout is intentionally NOT invented. Per the brief's CRITICAL
+  RULES (read directly from Figma, do NOT redesign/improvise/invent), the
+  dental design itself cannot be produced without the source values.
+
+  What IS real and production-ready in this file:
+   • Lumos (Timothy Ricks) framework layer — wrappers, sections, containers,
+     padding system, fluid responsive root font-size, utility classes.
+   • GSAP SplitText per-line masked heading reveal (your exact config).
+   • ScrollTrigger count-up for the number / percentage card section.
+
+  The grey labelled blocks are placeholders for the Figma frame's regions.
+  ============================================================================
+-->
+
+<style>
+  /* ===========================================================================
+     LUMOS — CORE
+     Fluid responsive engine: root font-size scales with viewport, everything
+     downstream is authored in rem so the whole comp scales proportionally.
+     =========================================================================== */
+  :root {
+    /* Color (Neutral Modern placeholder tokens — replace with Figma values) */
+    --color--bg:        #FAFAFA;
+    --color--surface:   #FFFFFF;
+    --color--fg:        #111111;
+    --color--muted:     #6B6B6B;
+    --color--border:    #E5E5E5;
+    --color--accent:    #2F6FEB;
+
+    /* Lumos rem-based fluid size scale (1rem = root font-size) */
+    --size--0-25: 0.25rem;
+    --size--0-5:  0.5rem;
+    --size--0-75: 0.75rem;
+    --size--1:    1rem;
+    --size--1-5:  1.5rem;
+    --size--2:    2rem;
+    --size--3:    3rem;
+    --size--4:    4rem;
+    --size--5:    5rem;
+    --size--6:    6rem;
+    --size--8:    8rem;
+    --size--10:   10rem;
+
+    /* Lumos structure tokens */
+    --container--padding: 1.25rem;          /* padding-global */
+    --container--small:  48rem;
+    --container--medium: 64rem;
+    --container--large:  80rem;
+
+    /* Typography scale (rem, fluid via root) */
+    --font-size--h1: 4rem;
+    --font-size--h2: 3rem;
+    --font-size--h3: 2rem;
+    --font-size--h4: 1.5rem;
+    --font-size--body: 1.125rem;
+    --font-size--small: 0.875rem;
+
+    --font--display: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font--body:    'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font--mono:    ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  }
+
+  /*
+    Lumos fluid root font-size:
+    - >= 1920px : capped (no further upscale)
+    - 1920–479  : scales linearly with the viewport
+    - mobile    : holds a readable floor
+  */
+  html { font-size: clamp(0.875rem, 0.7rem + 0.55vw, 1.125rem); }
+  @media screen and (min-width: 1920px) { html { font-size: 1.25rem; } }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--color--bg);
+    color: var(--color--fg);
+    font-family: var(--font--body);
+    font-size: var(--font-size--body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ===========================================================================
+     LUMOS — STRUCTURE UTILITIES
+     (Framework layer. Do not author component CSS against these names.)
+     =========================================================================== */
+  .page-wrapper { overflow: clip; }
+  .main-wrapper { display: block; }
+
+  .container-small  { width: 100%; max-width: var(--container--small);  margin-inline: auto; }
+  .container-medium { width: 100%; max-width: var(--container--medium); margin-inline: auto; }
+  .container-large  { width: 100%; max-width: var(--container--large);  margin-inline: auto; }
+
+  .padding-global { padding-inline: var(--container--padding); }
+
+  .padding-section-small  { padding-block: var(--size--4); }
+  .padding-section-medium { padding-block: var(--size--6); }
+  .padding-section-large  { padding-block: var(--size--10); }
+
+  .padding-vertical   { padding-block: var(--size--2); }
+  .padding-horizontal { padding-inline: var(--size--2); }
+
+  /* Spacing utilities (Lumos margin/spacer system) */
+  .margin-bottom { margin-top: 0 !important; margin-inline: 0 !important; margin-bottom: var(--_m, 0) !important; }
+  .margin-xsmall { --_m: var(--size--0-5); }
+  .margin-small  { --_m: var(--size--1); }
+  .margin-medium { --_m: var(--size--2); }
+  .margin-large  { --_m: var(--size--4); }
+  .margin-xlarge { --_m: var(--size--6); }
+  .spacer-small  { padding-top: var(--size--1); }
+  .spacer-medium { padding-top: var(--size--2); }
+  .spacer-large  { padding-top: var(--size--4); }
+
+  /* Layout helpers */
+  .w-layout-grid { display: grid; grid-auto-columns: 1fr; gap: var(--size--2); }
+  .is-flex       { display: flex; }
+  .align-center  { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-small  { gap: var(--size--1); }
+  .gap-medium { gap: var(--size--2); }
+
+  /* ===========================================================================
+     LUMOS — TYPOGRAPHY UTILITIES
+     =========================================================================== */
+  .text-style-tagline { font-family: var(--font--mono); font-size: var(--font-size--small);
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--color--muted); }
+
+  .heading-style-h1 { font-family: var(--font--display); font-size: var(--font-size--h1);
+    line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+  .heading-style-h2 { font-family: var(--font--display); font-size: var(--font-size--h2);
+    line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+  .heading-style-h3 { font-family: var(--font--display); font-size: var(--font-size--h3);
+    line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+  .heading-style-h4 { font-family: var(--font--display); font-size: var(--font-size--h4);
+    line-height: 1.3; font-weight: 600; }
+
+  .text-size-large   { font-size: 1.375rem; }
+  .text-size-regular { font-size: var(--font-size--body); }
+  .text-size-small   { font-size: var(--font-size--small); }
+  .text-weight-medium   { font-weight: 500; }
+  .text-weight-semibold { font-weight: 600; }
+  .text-color-muted  { color: var(--color--muted); }
+  .text-align-center { text-align: center; }
+  .max-width-medium  { max-width: 42rem; }
+  .max-width-large   { max-width: 56rem; }
+
+  /* ===========================================================================
+     HARNESS-ONLY component CSS (clearly scoped; not Figma layout)
+     =========================================================================== */
+  .harness-banner {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color--fg); color: var(--color--bg);
+    font-family: var(--font--mono); font-size: 0.8125rem;
+    padding: var(--size--0-75) var(--size--1-5);
+    display: flex; gap: var(--size--1); align-items: center; flex-wrap: wrap;
+  }
+  .harness-banner b { color: #FFD166; }
+  .harness-dot { width: 8px; height: 8px; border-radius: 50%; background: #FFD166;
+    box-shadow: 0 0 0 0 rgba(255,209,102,.7); animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,209,102,.6); }
+    70% { box-shadow: 0 0 0 10px rgba(255,209,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,209,102,0); }
+  }
+
+  .ph-block {
+    border: 1px dashed var(--color--border);
+    background: repeating-linear-gradient(45deg,
+      #F2F2F2 0 12px, #FAFAFA 12px 24px);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color--muted); font-family: var(--font--mono);
+    font-size: 0.8125rem; text-align: center; padding: var(--size--2);
+    min-height: 12rem;
+  }
+
+  /* Number / percentage card section */
+  .stat-grid { grid-template-columns: repeat(4, 1fr); }
+  @media screen and (max-width: 991px)  { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media screen and (max-width: 479px)  { .stat-grid { grid-template-columns: 1fr; } }
+
+  .stat-card {
+    background: var(--color--surface);
+    border: 1px solid var(--color--border);
+    border-radius: 14px;
+    padding: var(--size--2);
+  }
+  .stat-card__value {
+    font-family: var(--font--display);
+    font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+    font-weight: 600; line-height: 1; letter-spacing: -0.03em;
+    color: var(--color--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-card__value .suffix { font-size: 0.5em; color: var(--color--fg); margin-left: 0.1em; }
+  .stat-card__label { margin-top: var(--size--0-75); color: var(--color--muted);
+    font-size: var(--font-size--small); }
+
+  /* Heading reveal: line container becomes the clip mask (set in JS too) */
+  .heading .reveal-line { display: block; overflow: hidden; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .harness-dot { animation: none; }
+    * { scroll-behavior: auto !important; }
+  }
+
+  /* Spec checklist card */
+  .spec-card { background: var(--color--surface); border: 1px solid var(--color--border);
+    border-radius: 14px; padding: var(--size--3); }
+  .spec-card ul { list-style: none; display: grid; gap: var(--size--0-75); }
+  .spec-card li { display: flex; gap: var(--size--0-75); align-items: flex-start;
+    font-size: var(--font-size--small); }
+  .spec-card li::before { content: "▢"; color: var(--color--accent); }
+  .spec-card code { font-family: var(--font--mono); background: #F2F2F2;
+    padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.85em; }
+</style>
+</head>
+
+<body>
+<div class="page-wrapper">
+
+  <div class="harness-banner">
+    <span class="harness-dot" aria-hidden="true"></span>
+    <span><b>BUILD HARNESS</b> — Lumos + GSAP plumbing is live. Layout for
+    Figma <b>node 188-253</b> awaits source spec (Dev Mode not reachable here).</span>
+  </div>
+
+  <main class="main-wrapper">
+
+    <!-- ===== HERO REGION (placeholder) — heading reveal demo ===== -->
+    <section class="section_hero">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="padding-section-large">
+
+            <p class="text-style-tagline margin-bottom margin-small">40H_CC · Dental design</p>
+
+            <h1 class="heading heading-style-h1 max-width-large margin-bottom margin-medium">
+              Heading reveal is wired and running on this line — words rise
+              behind a per-line mask with GSAP SplitText.
+            </h1>
+
+            <p class="text-size-large text-color-muted max-width-medium margin-bottom margin-large">
+              This copy and structure are placeholders. The real hero
+              composition for node 188-253 drops straight into this Lumos
+              region once the Figma values are provided.
+            </p>
+
+            <div class="w-layout-grid stat-grid">
+              <div class="ph-block">Hero media / brand visual<br/>(from Figma)</div>
+              <div class="ph-block">CTA cluster<br/>(from Figma)</div>
+              <div class="ph-block">Trust strip<br/>(from Figma)</div>
+              <div class="ph-block">Nav / utility<br/>(from Figma)</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NUMBER / PERCENTAGE CARD SECTION — count-up demo ===== -->
+    <section class="section_stats" style="background:var(--color--surface);border-block:1px solid var(--color--border);">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="padding-section-medium">
+
+            <h2 class="heading heading-style-h2 text-align-center max-width-large margin-bottom margin-large" style="margin-inline:auto;">
+              Count-up animation fires when this section scrolls into view.
+            </h2>
+
+            <div class="w-layout-grid stat-grid">
+              <div class="stat-card">
+                <div class="stat-card__value" data-count="98" data-suffix="%">0<span class="suffix">%</span></div>
+                <div class="stat-card__label">Placeholder metric — replace label & target from Figma</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__value" data-count="24" data-suffix="k">0<span class="suffix">k</span></div>
+                <div class="stat-card__label">Placeholder metric — replace label & target from Figma</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__value" data-count="4.9" data-decimals="1">0</div>
+                <div class="stat-card__label">Placeholder metric — replace label & target from Figma</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card__value" data-count="15" data-suffix="+">0<span class="suffix">+</span></div>
+                <div class="stat-card__label">Placeholder metric — replace label & target from Figma</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REMAINING REGIONS (placeholder) ===== -->
+    <section class="section_body">
+      <div class="padding-global">
+        <div class="container-large">
+          <div class="padding-section-large">
+            <h2 class="heading heading-style-h3 margin-bottom margin-medium">
+              Subsequent sections of node 188-253 will mount here.
+            </h2>
+            <div class="w-layout-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="ph-block" style="min-height:20rem;">Region A — awaiting Figma</div>
+              <div class="ph-block" style="min-height:20rem;">Region B — awaiting Figma</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHAT I NEED FROM YOU ===== -->
+    <section class="section_spec">
+      <div class="padding-global">
+        <div class="container-medium">
+          <div class="padding-section-medium">
+            <p class="text-style-tagline margin-bottom margin-small">Unblock pixel-perfect build</p>
+            <h2 class="heading heading-style-h3 margin-bottom margin-medium">
+              Paste this from Figma Dev Mode for node 188-253
+            </h2>
+            <div class="spec-card">
+              <ul>
+                <li>Frame: width × height, background fill, top-level layout (auto-layout direction, gap, padding)</li>
+                <li>Per element: <code>W/H</code>, <code>padding</code>, <code>gap</code>, <code>border-radius</code>, fill / stroke colors (hex or tokens)</li>
+                <li>Typography per text node: font family, size, line-height, weight, letter-spacing, color</li>
+                <li>Exported assets: images, icons (SVG), and the exact font files / names</li>
+                <li>Any responsive frames (tablet / mobile) if they exist in the file</li>
+              </ul>
+            </div>
+            <p class="text-size-small text-color-muted spacer-medium">
+              Fastest path: Figma → Dev Mode → select the frame → copy the Inspect
+              panel + export assets. The moment that lands I replace every
+              placeholder above with exact values — no guessing, no redesign.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- GSAP 3.13+ (SplitText & ScrollTrigger are free as of 3.13) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  /* ----------------------------------------------------------------------
+     HEADING REVEAL — your exact SplitText config.
+     Each line becomes overflow:hidden (the clip mask); words rise into view.
+     Wrapped in a per-heading ScrollTrigger so headings below the fold
+     reveal as they enter, instead of all firing off-screen at load.
+     ---------------------------------------------------------------------- */
+  function initHeadingReveal() {
+    if (reduce) return;
+    gsap.utils.toArray('.heading').forEach(function (el) {
+      SplitText.create(el, {
+        type: 'words,lines',
+        autoSplit: true,
+        onSplit: function (self) {
+          self.lines.forEach(function (line) {
+            gsap.set(line, { display: 'block', overflow: 'hidden', paddingBottom: '0.08em' });
+          });
+          return gsap.from(self.words, {
+            yPercent: 110,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: 'expo.out',
+            scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+          });
+        }
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     COUNT-UP — number / percentage cards.
+     Animates 0 → data-count when the stats section enters the viewport.
+     Supports data-suffix (%, k, +) and data-decimals.
+     ---------------------------------------------------------------------- */
+  function initCountUp() {
+    gsap.utils.toArray('.stat-card__value').forEach(function (node) {
+      var target   = parseFloat(node.getAttribute('data-count')) || 0;
+      var decimals = parseInt(node.getAttribute('data-decimals') || '0', 10);
+      var suffix   = node.getAttribute('data-suffix') || '';
+      var counter  = { v: 0 };
+
+      function render() {
+        var n = counter.v.toFixed(decimals);
+        node.innerHTML = n + (suffix ? '<span class="suffix">' + suffix + '</span>' : '');
+      }
+
+      if (reduce) {
+        counter.v = target; render(); return;
+      }
+
+      ScrollTrigger.create({
+        trigger: node,
+        start: 'top 85%',
+        once: true,
+        onEnter: function () {
+          gsap.to(counter, {
+            v: target,
+            duration: 1.6,
+            ease: 'power2.out',
+            onUpdate: render
+          });
+        }
+      });
+    });
+  }
+
+  function init() { initHeadingReveal(); initCountUp(); }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(init);
+  } else {
+    window.addEventListener('load', init);
+  }
+})();
+</script>
+</body>
+</html>

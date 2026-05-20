@@ -1,0 +1,1582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Style Guide — CC Dental Design System</title>
+<link rel="icon" type="image/png" href="assets/favicon-cc-dental.png" />
+<link rel="stylesheet" href="assets/css/global.css" />
+
+<!-- Page-scoped layout helpers ONLY. Every value below references the existing
+     design tokens defined in global.css (--ink, --ink-60, --white, --grad-blue,
+     --font, etc.). No new tokens, no component overrides — purely the
+     documentation page's own scaffolding. -->
+<style>
+  body { background: #fafafa; }
+
+  .sg-shell { display: grid; grid-template-columns: 16rem 1fr; min-height: 100vh; }
+
+  /* ── Sidebar ─────────────────────────────────────────────────────────── */
+  .sg-side {
+    position: fixed; left: 0; top: 0; bottom: 0; width: 16rem;
+    background: var(--white);
+    border-right: 1px solid var(--ink-10);
+    padding: 2.5rem 1.5rem; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 2rem;
+  }
+  .sg-brand { display: flex; flex-direction: column; gap: 0.375rem; }
+  .sg-brand__title { font-family: var(--font); font-weight: 500; font-size: 1.125rem;
+    letter-spacing: -0.02em; color: var(--ink); }
+  .sg-brand__sub { font-family: var(--font); font-weight: 400; font-size: 0.75rem;
+    line-height: 1.4; letter-spacing: -0.01em; color: var(--ink-60); }
+  .sg-brand__ver { font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.6875rem; color: var(--ink-60); margin-top: 0.5rem;
+    padding: 0.25rem 0.5rem; background: var(--ink-03); border-radius: 0.25rem;
+    align-self: flex-start; }
+  .sg-nav { display: flex; flex-direction: column; gap: 1.25rem; }
+  .sg-nav__group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .sg-nav__label { font-family: var(--font); font-weight: 500; font-size: 0.6875rem;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-60); }
+  .sg-nav__list { list-style: none; display: flex; flex-direction: column; gap: 0.125rem; }
+  .sg-nav__link {
+    display: block; padding: 0.4375rem 0.75rem; border-radius: 0.375rem;
+    font-family: var(--font); font-weight: 400; font-size: 0.8125rem;
+    letter-spacing: -0.01em; color: var(--ink); text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .sg-nav__link:hover { background: var(--ink-03); }
+  .sg-nav__link.is-active { background: var(--ink); color: var(--white); }
+
+  /* ── Main ────────────────────────────────────────────────────────────── */
+  .sg-main { grid-column: 2; padding: 4rem 4rem 8rem; max-width: 80rem;
+    display: flex; flex-direction: column; gap: 6rem; }
+
+  /* ── Hero ────────────────────────────────────────────────────────────── */
+  .sg-hero { display: flex; flex-direction: column; gap: 1.25rem; padding-bottom: 4rem;
+    border-bottom: 1px solid var(--ink-10); }
+  .sg-hero__eyebrow { display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace; font-size: 0.75rem;
+    color: var(--ink-60); align-self: flex-start;
+    padding: 0.375rem 0.75rem; background: var(--ink-03);
+    border: 1px solid var(--ink-10); border-radius: 6.25rem; }
+  .sg-hero__eyebrow::before { content: ''; width: 0.375rem; height: 0.375rem;
+    background: var(--grad-blue); border-radius: 50%; }
+  .sg-hero__title { font-family: var(--font); font-weight: 400; font-size: 4rem;
+    line-height: 1; letter-spacing: -0.02em; color: var(--ink); margin: 0; }
+  .sg-hero__sub { font-family: var(--font); font-weight: 400; font-size: 1.125rem;
+    line-height: 1.5; letter-spacing: -0.01em; color: var(--ink-60); max-width: 38rem; margin: 0; }
+  .sg-hero__meta { display: flex; gap: 2rem; margin-top: 1.5rem;
+    padding-top: 1.5rem; border-top: 1px solid var(--ink-10); }
+  .sg-hero__metaitem { display: flex; flex-direction: column; gap: 0.25rem; }
+  .sg-hero__metakey { font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--ink-60); }
+  .sg-hero__metaval { font-family: var(--font); font-weight: 500; font-size: 0.875rem;
+    color: var(--ink); }
+
+  /* ── Section blocks ──────────────────────────────────────────────────── */
+  .sg-sec { display: flex; flex-direction: column; gap: 2rem; scroll-margin-top: 2rem; }
+  .sg-sec__head { display: flex; flex-direction: column; gap: 0.5rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid var(--ink-10); }
+  .sg-sec__num { font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.6875rem; color: var(--ink-60); letter-spacing: 0.06em; }
+  .sg-sec__title { font-family: var(--font); font-weight: 400; font-size: 2rem;
+    line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); margin: 0; }
+  .sg-sec__lead { font-family: var(--font); font-weight: 400; font-size: 0.9375rem;
+    line-height: 1.5; color: var(--ink-60); max-width: 38rem; margin: 0; }
+
+  .sg-sub { display: flex; flex-direction: column; gap: 1rem; }
+  .sg-sub__title { font-family: var(--font); font-weight: 500; font-size: 0.875rem;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-60); margin: 0; }
+
+  /* ── Documentation card primitives (the doc-page chrome itself) ─────── */
+  .doc-card {
+    background: var(--white); border: 1px solid var(--ink-10);
+    border-radius: 0.75rem; overflow: hidden;
+  }
+  .doc-card__preview {
+    padding: 2rem; min-height: 6rem;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--white);
+    background-image:
+      linear-gradient(45deg, var(--ink-03) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--ink-03) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--ink-03) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--ink-03) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+  .doc-card__preview--solid { background-image: none; background: var(--white); }
+  .doc-card__preview--ink   { background-image: none; background: var(--navy); }
+  .doc-card__meta {
+    padding: 1rem 1.25rem; border-top: 1px solid var(--ink-10);
+    display: flex; flex-direction: column; gap: 0.25rem;
+    background: var(--white);
+  }
+  .doc-card__name {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.8125rem; color: var(--ink); letter-spacing: -0.01em;
+  }
+  .doc-card__desc {
+    font-family: var(--font); font-weight: 400; font-size: 0.75rem;
+    line-height: 1.4; color: var(--ink-60);
+  }
+
+  /* ── Typography table ────────────────────────────────────────────────── */
+  .sg-type-row {
+    display: grid; grid-template-columns: 1fr 16rem;
+    gap: 2rem; padding: 1.5rem 0;
+    border-bottom: 1px solid var(--ink-10); align-items: baseline;
+  }
+  .sg-type-row:last-child { border-bottom: 0; }
+  .sg-type-row__sample {
+    color: var(--ink); margin: 0; font-family: var(--font);
+  }
+  .sg-type-row__meta {
+    display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem;
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.6875rem; color: var(--ink-60);
+  }
+  .sg-type-row__meta dt { color: var(--ink-60); }
+  .sg-type-row__meta dd { color: var(--ink); margin: 0; }
+
+  /* ── Color swatches ──────────────────────────────────────────────────── */
+  .sg-swatches {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+  }
+  .sg-swatch {
+    background: var(--white); border: 1px solid var(--ink-10);
+    border-radius: 0.75rem; overflow: hidden;
+  }
+  .sg-swatch__chip { width: 100%; height: 6.25rem; position: relative; }
+  .sg-swatch__chip--check {
+    background-image:
+      linear-gradient(45deg, var(--ink-03) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--ink-03) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--ink-03) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--ink-03) 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  }
+  .sg-swatch__chip--gradient { background-image: var(--grad-blue); }
+  .sg-swatch__meta {
+    padding: 0.75rem 1rem; border-top: 1px solid var(--ink-10);
+    display: flex; flex-direction: column; gap: 0.25rem;
+  }
+  .sg-swatch__name {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.75rem; color: var(--ink); letter-spacing: -0.01em;
+  }
+  .sg-swatch__value {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.6875rem; color: var(--ink-60);
+  }
+
+  /* ── Spacing rulers ──────────────────────────────────────────────────── */
+  .sg-spacing { display: flex; flex-direction: column; gap: 0.625rem; }
+  .sg-spacing__row {
+    display: grid; grid-template-columns: 5rem 1fr 6rem; gap: 1rem;
+    align-items: center; padding: 0.75rem 1rem;
+    background: var(--white); border: 1px solid var(--ink-10); border-radius: 0.5rem;
+  }
+  .sg-spacing__token {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.75rem; color: var(--ink); }
+  .sg-spacing__bar {
+    height: 0.5rem; background: var(--grad-blue); border-radius: 0.25rem;
+  }
+  .sg-spacing__value {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.6875rem; color: var(--ink-60); text-align: right;
+  }
+
+  /* ── Grid / layout demo ──────────────────────────────────────────────── */
+  .sg-gridviz {
+    position: relative;
+    height: 14rem;
+    background: var(--white);
+    border: 1px solid var(--ink-10);
+    border-radius: 0.75rem; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sg-gridviz__rail {
+    position: absolute; left: 0; right: 0; height: 1px;
+    background: var(--ink-10);
+  }
+  .sg-gridviz__rail--top { top: 1.5rem; }
+  .sg-gridviz__rail--bot { bottom: 1.5rem; }
+  .sg-gridviz__cont {
+    width: calc(100% - 6rem); height: calc(100% - 4rem);
+    border-left: 1px dashed var(--ink-20); border-right: 1px dashed var(--ink-20);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    background-image: linear-gradient(to right,
+      rgba(41,109,170,0.07) 0%, rgba(41,109,170,0.07) calc(100%/12), transparent calc(100%/12),
+      transparent calc(200%/12), rgba(41,109,170,0.07) calc(200%/12), rgba(41,109,170,0.07) calc(300%/12), transparent calc(300%/12),
+      transparent calc(400%/12), rgba(41,109,170,0.07) calc(400%/12), rgba(41,109,170,0.07) calc(500%/12), transparent calc(500%/12),
+      transparent calc(600%/12), rgba(41,109,170,0.07) calc(600%/12), rgba(41,109,170,0.07) calc(700%/12), transparent calc(700%/12),
+      transparent calc(800%/12), rgba(41,109,170,0.07) calc(800%/12), rgba(41,109,170,0.07) calc(900%/12), transparent calc(900%/12),
+      transparent calc(1000%/12), rgba(41,109,170,0.07) calc(1000%/12), rgba(41,109,170,0.07) calc(1100%/12), transparent calc(1100%/12));
+  }
+  .sg-gridviz__label {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.75rem; color: var(--ink-60);
+    padding: 0.5rem 0.75rem; background: var(--white);
+    border: 1px solid var(--ink-10); border-radius: 0.25rem;
+  }
+  .sg-gridviz__edge {
+    position: absolute; top: 1.5rem; bottom: 1.5rem;
+    width: 3rem; display: flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.625rem; color: var(--ink-60); writing-mode: vertical-rl;
+  }
+  .sg-gridviz__edge--l { left: 0; }
+  .sg-gridviz__edge--r { right: 0; }
+
+  .sg-breakpoint-row {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;
+  }
+
+  /* ── Component bays ─────────────────────────────────────────────────── */
+  .sg-bay { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  .sg-bay-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .sg-bay-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .sg-bay-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+
+  /* Component preview frame — taller, neutral, isolates the component */
+  .sg-frame {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--ink-10); border-radius: 0.75rem;
+    padding: 3rem; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 12rem;
+  }
+  .sg-frame--dark { background: var(--navy); border-color: var(--ink); }
+  .sg-frame--tall { min-height: 22rem; padding: 2rem; }
+  .sg-frame__caption {
+    position: absolute; left: 1rem; top: 1rem;
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.6875rem; color: var(--ink-60);
+    padding: 0.25rem 0.5rem; background: var(--white);
+    border: 1px solid var(--ink-10); border-radius: 0.25rem;
+  }
+  .sg-frame--dark .sg-frame__caption {
+    background: rgba(255,255,255,0.08); color: var(--white-50);
+    border-color: var(--white-10);
+  }
+
+  /* Mini nav (scaled-down preview that survives the page's lack of position:fixed context) */
+  .sg-mininav {
+    position: relative; left: auto; top: auto; transform: none;
+    width: min(34rem, 100%); height: 3.8125rem;
+    display: flex; align-items: center; justify-content: flex-end;
+    padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+    background: var(--white-05); border: 1px solid var(--white-10);
+    border-radius: 6.25rem; backdrop-filter: blur(3.125rem);
+  }
+  .sg-mininav--light { background: rgba(41,45,53,0.06); border-color: rgba(41,45,53,0.18); }
+  .sg-mininav__logo {
+    position: absolute; left: 1.25rem; top: 0.625rem;
+    width: 5rem; height: 2.625rem; display: block;
+    object-fit: contain; object-position: left center;
+  }
+  .sg-mininav--light .sg-mininav__logo {
+    filter: brightness(0) saturate(100%) invert(13%) sepia(8%) saturate(842%)
+            hue-rotate(187deg) brightness(96%) contrast(86%);
+  }
+  .sg-mininav__cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.625rem 1.25rem; border-radius: 6.25rem;
+    background: var(--white); color: var(--ink); border: 1px solid var(--white);
+    font-family: var(--font); font-weight: 500; font-size: 0.875rem;
+    letter-spacing: -0.02em;
+  }
+  .sg-mininav--light .sg-mininav__cta {
+    background: var(--ink); border-color: var(--ink); color: var(--white);
+  }
+
+  /* ── Radius scale ───────────────────────────────────────────────────── */
+  .sg-radius { width: 5rem; height: 5rem; background: var(--grad-blue);
+    display: flex; align-items: center; justify-content: center; }
+  .sg-radius__lbl {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.6875rem; color: var(--white);
+  }
+
+  /* ── Shadow demo ────────────────────────────────────────────────────── */
+  .sg-shadow {
+    width: 9rem; height: 7rem; background: var(--white);
+    border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.6875rem; color: var(--ink-60);
+  }
+  .sg-shadow--btn {
+    filter: drop-shadow(5px 14px 15px rgba(0,0,0,0.06));
+  }
+  .sg-shadow--cal {
+    box-shadow:
+      0 30px 33.5px rgba(0,0,0,0.05),
+      0 121px 60.5px rgba(0,0,0,0.04),
+      0 273px 82px rgba(0,0,0,0.03);
+  }
+
+  /* ── Icons ───────────────────────────────────────────────────────────── */
+  .sg-icons { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.75rem; }
+  .sg-icon {
+    background: var(--white); border: 1px solid var(--ink-10); border-radius: 0.5rem;
+    height: 5.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.5rem; padding: 0.75rem;
+  }
+  .sg-icon img { width: 1.25rem; height: 1.25rem; display: block; }
+  .sg-icon__lbl {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.625rem; color: var(--ink-60); text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .sg-icon--dark { background: var(--navy); border-color: var(--ink); }
+  .sg-icon--dark .sg-icon__lbl { color: var(--white-50); }
+
+  /* ── Responsive frames ──────────────────────────────────────────────── */
+  .sg-respo {
+    display: grid; grid-template-columns: 2fr 1.4fr 0.8fr; gap: 1rem; align-items: end;
+  }
+  .sg-respo__card {
+    background: var(--white); border: 1px solid var(--ink-10); border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  .sg-respo__bar {
+    height: 0.75rem; background: var(--ink-03);
+    border-bottom: 1px solid var(--ink-10);
+    display: flex; align-items: center; padding: 0 0.5rem; gap: 0.25rem;
+  }
+  .sg-respo__bar::before, .sg-respo__bar::after {
+    content: ''; width: 0.375rem; height: 0.375rem; border-radius: 50%;
+    background: var(--ink-20);
+  }
+  .sg-respo__bar::after { background: var(--ink-10); }
+  .sg-respo__viewport {
+    aspect-ratio: 16 / 10; padding: 1rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    background: linear-gradient(180deg, var(--ink-03) 0%, var(--white) 100%);
+  }
+  .sg-respo__viewport--tab { aspect-ratio: 4 / 5; }
+  .sg-respo__viewport--mob { aspect-ratio: 9 / 16; }
+  .sg-respo__skel {
+    background: var(--ink-10); border-radius: 0.25rem;
+  }
+  .sg-respo__meta {
+    padding: 0.75rem 1rem; border-top: 1px solid var(--ink-10);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .sg-respo__name {
+    font-family: var(--font); font-weight: 500; font-size: 0.8125rem; color: var(--ink);
+  }
+  .sg-respo__w {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.6875rem; color: var(--ink-60);
+  }
+
+  /* ── Code label inline ───────────────────────────────────────────────── */
+  .sg-code {
+    font-family: ui-monospace, 'JetBrains Mono', Menlo, monospace;
+    font-size: 0.75rem; padding: 0.125rem 0.375rem;
+    background: var(--ink-03); border: 1px solid var(--ink-10);
+    border-radius: 0.25rem; color: var(--ink);
+  }
+
+  /* Footer note */
+  .sg-foot {
+    margin-top: 4rem; padding-top: 2rem;
+    border-top: 1px solid var(--ink-10);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font); font-size: 0.8125rem; color: var(--ink-60);
+  }
+</style>
+</head>
+
+<body>
+<div class="sg-shell">
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       SIDEBAR
+       ════════════════════════════════════════════════════════════════════ -->
+  <aside class="sg-side">
+    <div class="sg-brand">
+      <div class="sg-brand__title">CC Dental Design</div>
+      <div class="sg-brand__sub">Design system · LUMOS Framework</div>
+      <span class="sg-brand__ver">v1.0.0 — production</span>
+    </div>
+
+    <nav class="sg-nav">
+      <div class="sg-nav__group">
+        <div class="sg-nav__label">Foundations</div>
+        <ul class="sg-nav__list">
+          <li><a class="sg-nav__link" href="#typography">Typography</a></li>
+          <li><a class="sg-nav__link" href="#color">Color</a></li>
+          <li><a class="sg-nav__link" href="#spacing">Spacing</a></li>
+          <li><a class="sg-nav__link" href="#grid">Grid &amp; Layout</a></li>
+        </ul>
+      </div>
+      <div class="sg-nav__group">
+        <div class="sg-nav__label">Components</div>
+        <ul class="sg-nav__list">
+          <li><a class="sg-nav__link" href="#buttons">Buttons</a></li>
+          <li><a class="sg-nav__link" href="#navigation">Navigation</a></li>
+          <li><a class="sg-nav__link" href="#cards">Cards</a></li>
+          <li><a class="sg-nav__link" href="#accordion">Accordion</a></li>
+          <li><a class="sg-nav__link" href="#stats">Stats &amp; Reviews</a></li>
+          <li><a class="sg-nav__link" href="#forms">Forms</a></li>
+        </ul>
+      </div>
+      <div class="sg-nav__group">
+        <div class="sg-nav__label">Patterns</div>
+        <ul class="sg-nav__list">
+          <li><a class="sg-nav__link" href="#borders">Borders &amp; Radius</a></li>
+          <li><a class="sg-nav__link" href="#shadows">Shadows</a></li>
+          <li><a class="sg-nav__link" href="#icons">Icons</a></li>
+          <li><a class="sg-nav__link" href="#responsive">Responsive</a></li>
+        </ul>
+      </div>
+      <div class="sg-nav__group">
+        <div class="sg-nav__label">Pages</div>
+        <ul class="sg-nav__list">
+          <li><a class="sg-nav__link" href="index.html">Home</a></li>
+          <li><a class="sg-nav__link" href="leistungen.html">Leistungen</a></li>
+          <li><a class="sg-nav__link" href="digitale-zahntechnik.html">Digitale Zahntechnik</a></li>
+          <li><a class="sg-nav__link" href="uber-unser-labor.html">Über das Labor</a></li>
+          <li><a class="sg-nav__link" href="abholservice.html">Abholservice</a></li>
+        </ul>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ════════════════════════════════════════════════════════════════════
+       MAIN
+       ════════════════════════════════════════════════════════════════════ -->
+  <main class="sg-main">
+
+    <!-- ── Hero ─────────────────────────────────────────────────────── -->
+    <header class="sg-hero">
+      <span class="sg-hero__eyebrow">Documentation &middot; v1.0.0</span>
+      <h1 class="sg-hero__title">Style Guide</h1>
+      <p class="sg-hero__sub">
+        Visual reference for the design system powering CC Dental Design. Every
+        token, component, and pattern documented here is consumed live from the
+        shared <span class="sg-code">global.css</span> &amp;
+        <span class="sg-code">global.js</span> — no fixtures, no duplicates.
+      </p>
+      <div class="sg-hero__meta">
+        <div class="sg-hero__metaitem">
+          <span class="sg-hero__metakey">Framework</span>
+          <span class="sg-hero__metaval">LUMOS · token-driven</span>
+        </div>
+        <div class="sg-hero__metaitem">
+          <span class="sg-hero__metakey">Pages</span>
+          <span class="sg-hero__metaval">5 canonical</span>
+        </div>
+        <div class="sg-hero__metaitem">
+          <span class="sg-hero__metakey">Components</span>
+          <span class="sg-hero__metaval">12 shared</span>
+        </div>
+        <div class="sg-hero__metaitem">
+          <span class="sg-hero__metakey">Tokens</span>
+          <span class="sg-hero__metaval">CSS variables</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── 1. TYPOGRAPHY ────────────────────────────────────────────── -->
+    <section id="typography" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">01 — Foundations</span>
+        <h2 class="sg-sec__title">Typography</h2>
+        <p class="sg-sec__lead">
+          Single family — Helvetica Neue — applied with disciplined weight,
+          size, and tracking. Hero displays are large at 400 weight; product
+          chrome relies on 500 weight at smaller sizes.
+        </p>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Display &amp; Headings</h3>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:400; font-size:5.3125rem; line-height:1; letter-spacing:-0.01em;">
+            The quick brown fox
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>Hero display</dd>
+            <dt>Size</dt>   <dd>5.3125rem · 85px</dd>
+            <dt>Weight</dt> <dd>400 Regular</dd>
+            <dt>Line</dt>   <dd>1.0</dd>
+            <dt>Track</dt>  <dd>-0.01em</dd>
+            <dt>Used</dt>   <dd>.hero__title</dd>
+          </dl>
+        </div>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:400; font-size:5rem; line-height:1; letter-spacing:-0.01em;">
+            The quick brown fox
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>CTA title</dd>
+            <dt>Size</dt>   <dd>5rem · 80px</dd>
+            <dt>Weight</dt> <dd>400 Regular</dd>
+            <dt>Line</dt>   <dd>1.0</dd>
+            <dt>Track</dt>  <dd>-0.01em</dd>
+            <dt>Used</dt>   <dd>.s-cta__title</dd>
+          </dl>
+        </div>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:400; font-size:4rem; line-height:1.2; letter-spacing:-0.01em;">
+            The quick brown fox
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>H1 — page title</dd>
+            <dt>Size</dt>   <dd>4rem · 64px</dd>
+            <dt>Weight</dt> <dd>400 Regular</dd>
+            <dt>Line</dt>   <dd>1.2</dd>
+            <dt>Track</dt>  <dd>-0.01em</dd>
+            <dt>Used</dt>   <dd>.s-work__title</dd>
+          </dl>
+        </div>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:400; font-size:3.75rem; line-height:1.2; letter-spacing:-0.02em;">
+            The quick brown fox jumps over
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>H2 — section title</dd>
+            <dt>Size</dt>   <dd>3.75rem · 60px</dd>
+            <dt>Weight</dt> <dd>400 Regular</dd>
+            <dt>Line</dt>   <dd>1.2</dd>
+            <dt>Track</dt>  <dd>-0.02em</dd>
+            <dt>Used</dt>   <dd>.lhero__title · .s-about__title</dd>
+          </dl>
+        </div>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:500; font-size:2.5rem; line-height:1.2; letter-spacing:-0.008em;">
+            The quick brown fox jumps over
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>H3 — large card title</dd>
+            <dt>Size</dt>   <dd>2.5rem · 40px</dd>
+            <dt>Weight</dt> <dd>500 Medium</dd>
+            <dt>Line</dt>   <dd>1.2</dd>
+            <dt>Track</dt>  <dd>-0.008em</dd>
+            <dt>Used</dt>   <dd>.lcard__title h3</dd>
+          </dl>
+        </div>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:500; font-size:1.5rem; line-height:1.2; letter-spacing:-0.01em;">
+            The quick brown fox jumps over the lazy dog
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>H4 — card title</dd>
+            <dt>Size</dt>   <dd>1.5rem · 24px</dd>
+            <dt>Weight</dt> <dd>500 Medium</dd>
+            <dt>Line</dt>   <dd>1.2</dd>
+            <dt>Track</dt>  <dd>-0.01em</dd>
+            <dt>Used</dt>   <dd>.wcard__cap h3 · .dzacc__name</dd>
+          </dl>
+        </div>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:500; font-size:1.25rem; line-height:1.2; letter-spacing:-0.02em;">
+            The quick brown fox jumps over the lazy dog
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>H5 — feature title</dd>
+            <dt>Size</dt>   <dd>1.25rem · 20px</dd>
+            <dt>Weight</dt> <dd>500 Medium</dd>
+            <dt>Line</dt>   <dd>1.2</dd>
+            <dt>Track</dt>  <dd>-0.02em</dd>
+            <dt>Used</dt>   <dd>.dzfeat__name · .rcard__name</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Body &amp; Supporting</h3>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:500; font-size:1rem; line-height:1.5; letter-spacing:-0.02em; color:var(--ink-60);">
+            The quick brown fox jumps over the lazy dog. Body lead copy carries
+            the bulk of section descriptions across the site at a comfortable
+            reading rhythm.
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>Body — section lead</dd>
+            <dt>Size</dt>   <dd>1rem · 16px</dd>
+            <dt>Weight</dt> <dd>500 Medium</dd>
+            <dt>Line</dt>   <dd>1.5</dd>
+            <dt>Track</dt>  <dd>-0.02em</dd>
+            <dt>Color</dt>  <dd>--ink-60</dd>
+          </dl>
+        </div>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:400; font-size:1rem; line-height:1.5; letter-spacing:-0.02em; color:var(--ink-60);">
+            The quick brown fox jumps over the lazy dog. Body paragraph copy
+            sits one weight below the section lead.
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>Body — paragraph</dd>
+            <dt>Size</dt>   <dd>1rem · 16px</dd>
+            <dt>Weight</dt> <dd>400 Regular</dd>
+            <dt>Line</dt>   <dd>1.5</dd>
+            <dt>Track</dt>  <dd>-0.02em</dd>
+            <dt>Color</dt>  <dd>--ink-60</dd>
+          </dl>
+        </div>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:500; font-size:0.875rem; line-height:1.5; letter-spacing:-0.02em; color:var(--ink-60);">
+            The quick brown fox jumps over the lazy dog
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>Small — nav link, footer</dd>
+            <dt>Size</dt>   <dd>0.875rem · 14px</dd>
+            <dt>Weight</dt> <dd>500 Medium</dd>
+            <dt>Line</dt>   <dd>1.5</dd>
+            <dt>Track</dt>  <dd>-0.02em</dd>
+            <dt>Used</dt>   <dd>.nav__link · .s-foot</dd>
+          </dl>
+        </div>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-style:italic; font-weight:400; font-size:1.125rem; line-height:1.2; letter-spacing:-0.008em; color:var(--ink-60);">
+            "The quick brown fox jumps over the lazy dog."
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>Quote / pull copy</dd>
+            <dt>Size</dt>   <dd>1.125rem · 18px</dd>
+            <dt>Weight</dt> <dd>400 Italic</dd>
+            <dt>Line</dt>   <dd>1.2</dd>
+            <dt>Track</dt>  <dd>-0.008em</dd>
+            <dt>Used</dt>   <dd>.hero__quote q · .rcard__quote</dd>
+          </dl>
+        </div>
+
+        <div class="sg-type-row">
+          <p class="sg-type-row__sample" style="font-weight:400; font-size:0.6875rem; line-height:1.3; letter-spacing:-0.008em; color:var(--ink-60);">
+            The quick brown fox jumps over the lazy dog
+          </p>
+          <dl class="sg-type-row__meta">
+            <dt>Role</dt>   <dd>Caption — micro</dd>
+            <dt>Size</dt>   <dd>0.6875rem · 11px</dd>
+            <dt>Weight</dt> <dd>400 Regular</dd>
+            <dt>Line</dt>   <dd>1.3</dd>
+            <dt>Track</dt>  <dd>-0.008em</dd>
+            <dt>Used</dt>   <dd>.scard__cap p</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 2. COLOR ─────────────────────────────────────────────────── -->
+    <section id="color" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">02 — Foundations</span>
+        <h2 class="sg-sec__title">Color System</h2>
+        <p class="sg-sec__lead">
+          Two scales — ink (over light surfaces) and white (over dark surfaces) — anchor every UI surface. A single
+          brand gradient carries product moments. Defined as CSS custom
+          properties under <span class="sg-code">:root</span>.
+        </p>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Ink scale &middot; over light surfaces</h3>
+        <div class="sg-swatches">
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--ink);"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--ink</span>
+              <span class="sg-swatch__value">#292d35</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip sg-swatch__chip--check"><div style="position:absolute;inset:0;background:var(--ink-60);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--ink-60</span>
+              <span class="sg-swatch__value">rgba(41,45,53,0.6)</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip sg-swatch__chip--check"><div style="position:absolute;inset:0;background:var(--ink-20);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--ink-20</span>
+              <span class="sg-swatch__value">rgba(41,45,53,0.2)</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip sg-swatch__chip--check"><div style="position:absolute;inset:0;background:var(--ink-10);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--ink-10</span>
+              <span class="sg-swatch__value">rgba(41,45,53,0.1)</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip sg-swatch__chip--check"><div style="position:absolute;inset:0;background:var(--ink-03);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--ink-03</span>
+              <span class="sg-swatch__value">rgba(41,45,53,0.03)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">White scale &middot; over dark surfaces</h3>
+        <div class="sg-swatches">
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--navy);"><div style="position:absolute;inset:0;background:var(--white);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--white</span>
+              <span class="sg-swatch__value">#ffffff</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--navy);"><div style="position:absolute;inset:0;background:var(--white-50);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--white-50</span>
+              <span class="sg-swatch__value">rgba(255,255,255,0.5)</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--navy);"><div style="position:absolute;inset:0;background:var(--white-40);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--white-40</span>
+              <span class="sg-swatch__value">rgba(255,255,255,0.4)</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--navy);"><div style="position:absolute;inset:0;background:var(--white-30);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--white-30</span>
+              <span class="sg-swatch__value">rgba(255,255,255,0.3)</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--navy);"><div style="position:absolute;inset:0;background:var(--white-20);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--white-20</span>
+              <span class="sg-swatch__value">rgba(255,255,255,0.2)</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--navy);"><div style="position:absolute;inset:0;background:var(--white-10);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--white-10</span>
+              <span class="sg-swatch__value">rgba(255,255,255,0.1)</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--navy);"><div style="position:absolute;inset:0;background:var(--white-05);"></div></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--white-05</span>
+              <span class="sg-swatch__value">rgba(255,255,255,0.05)</span>
+            </div>
+          </div>
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--white); border-bottom: 1px solid var(--ink-10);"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">Surface</span>
+              <span class="sg-swatch__value">Page background</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Brand</h3>
+        <div class="sg-swatches">
+          <div class="sg-swatch">
+            <div class="sg-swatch__chip" style="background: var(--navy);"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--navy</span>
+              <span class="sg-swatch__value">#081f40</span>
+            </div>
+          </div>
+          <div class="sg-swatch" style="grid-column: span 3;">
+            <div class="sg-swatch__chip sg-swatch__chip--gradient" style="height:6.25rem;"></div>
+            <div class="sg-swatch__meta">
+              <span class="sg-swatch__name">--grad-blue</span>
+              <span class="sg-swatch__value">linear-gradient(254.429deg, rgb(1,18,40) 0%, rgb(41,109,170) 100%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. SPACING ───────────────────────────────────────────────── -->
+    <section id="spacing" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">03 — Foundations</span>
+        <h2 class="sg-sec__title">Spacing Scale</h2>
+        <p class="sg-sec__lead">
+          rem-based scale tied to the fluid root font-size
+          <span class="sg-code">min(100vw/90, 16px)</span> — composition scales
+          proportionally across viewports while the 90rem canvas stays locked
+          at &le;1440.
+        </p>
+      </div>
+
+      <div class="sg-spacing">
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">2xs</span>
+          <div class="sg-spacing__bar" style="width: 0.25rem;"></div>
+          <span class="sg-spacing__value">0.25rem · 4px</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">xs</span>
+          <div class="sg-spacing__bar" style="width: 0.5rem;"></div>
+          <span class="sg-spacing__value">0.5rem · 8px</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">sm</span>
+          <div class="sg-spacing__bar" style="width: 0.75rem;"></div>
+          <span class="sg-spacing__value">0.75rem · 12px</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">md</span>
+          <div class="sg-spacing__bar" style="width: 1rem;"></div>
+          <span class="sg-spacing__value">1rem · 16px</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">md-lg</span>
+          <div class="sg-spacing__bar" style="width: 1.25rem;"></div>
+          <span class="sg-spacing__value">1.25rem · 20px · padding-global</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">lg</span>
+          <div class="sg-spacing__bar" style="width: 1.5rem;"></div>
+          <span class="sg-spacing__value">1.5rem · 24px</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">xl</span>
+          <div class="sg-spacing__bar" style="width: 2rem;"></div>
+          <span class="sg-spacing__value">2rem · 32px</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">2xl</span>
+          <div class="sg-spacing__bar" style="width: 2.5rem;"></div>
+          <span class="sg-spacing__value">2.5rem · 40px</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">3xl</span>
+          <div class="sg-spacing__bar" style="width: 3.75rem;"></div>
+          <span class="sg-spacing__value">3.75rem · 60px · padding-global gutter</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">4xl</span>
+          <div class="sg-spacing__bar" style="width: 5rem;"></div>
+          <span class="sg-spacing__value">5rem · 80px · section gap</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">5xl</span>
+          <div class="sg-spacing__bar" style="width: 7.5rem;"></div>
+          <span class="sg-spacing__value">7.5rem · 120px · section block</span>
+        </div>
+        <div class="sg-spacing__row">
+          <span class="sg-spacing__token">6xl</span>
+          <div class="sg-spacing__bar" style="width: 12.5rem;"></div>
+          <span class="sg-spacing__value">12.5rem · 200px · long section</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. GRID ──────────────────────────────────────────────────── -->
+    <section id="grid" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">04 — Foundations</span>
+        <h2 class="sg-sec__title">Grid &amp; Layout</h2>
+        <p class="sg-sec__lead">
+          A single canonical canvas of <span class="sg-code">90rem</span> (1440px), inset
+          by a <span class="sg-code">3.75rem</span> gutter on both sides — yielding a
+          <span class="sg-code">82.5rem</span> (1320px) content rail. Composition stays
+          centered above 1440 and scales proportionally below.
+        </p>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Container &amp; gutter</h3>
+        <div class="sg-gridviz">
+          <div class="sg-gridviz__rail sg-gridviz__rail--top"></div>
+          <div class="sg-gridviz__rail sg-gridviz__rail--bot"></div>
+          <div class="sg-gridviz__edge sg-gridviz__edge--l">3.75rem gutter</div>
+          <div class="sg-gridviz__edge sg-gridviz__edge--r">3.75rem gutter</div>
+          <div class="sg-gridviz__cont">
+            <span class="sg-gridviz__label">.container-xl · 90rem · 12 columns · 1320px content</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Responsive breakpoints</h3>
+        <div class="sg-breakpoint-row">
+          <div class="doc-card">
+            <div class="doc-card__preview doc-card__preview--solid" style="min-height: 5rem;">
+              <span class="sg-code">&le; 1440px</span>
+            </div>
+            <div class="doc-card__meta">
+              <span class="doc-card__name">Desktop (canonical)</span>
+              <span class="doc-card__desc">Full 90rem composition, root font 16px.</span>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card__preview doc-card__preview--solid" style="min-height: 5rem;">
+              <span class="sg-code">&lt; 1440px</span>
+            </div>
+            <div class="doc-card__meta">
+              <span class="doc-card__name">Proportional scale</span>
+              <span class="doc-card__desc">Root font drops via <span class="sg-code">min(100vw/90, 16px)</span> &mdash; whole comp scales together.</span>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card__preview doc-card__preview--solid" style="min-height: 5rem;">
+              <span class="sg-code">&gt; 1440px</span>
+            </div>
+            <div class="doc-card__meta">
+              <span class="doc-card__name">Centered</span>
+              <span class="doc-card__desc">.page-wrapper caps at 90rem; colored sections bleed via box-shadow.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. BUTTONS ───────────────────────────────────────────────── -->
+    <section id="buttons" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">05 — Components</span>
+        <h2 class="sg-sec__title">Buttons</h2>
+        <p class="sg-sec__lead">
+          Pill-shaped, label slide-up swap on hover, soft radial-glow sweep
+          across the body, and a subtle <span class="sg-code">0.3rem</span> arrow
+          nudge for icon variants. Hover any button below to see all three
+          behaviors compose.
+        </p>
+      </div>
+
+      <div class="sg-bay-grid-2">
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <a class="btn btn--blue" href="#">Jetzt anfragen
+              <img class="btn__icon" src="assets/imgFrame2.svg" alt="" />
+            </a>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">.btn .btn--blue</span>
+            <span class="doc-card__desc">Primary &middot; brand gradient &middot; white label &middot; arrow icon</span>
+          </div>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--ink">
+            <a class="btn btn--light" href="#">Mehr erfahren
+              <img class="btn__icon" src="assets/imgFrame1.svg" alt="" />
+            </a>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">.btn .btn--light</span>
+            <span class="doc-card__desc">Secondary &middot; soft white &middot; ink label &middot; for use over dark surfaces</span>
+          </div>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <a class="btn btn--blue" href="#">Absenden</a>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">.btn .btn--blue · no icon</span>
+            <span class="doc-card__desc">Form submit · label slide-up swap only</span>
+          </div>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--ink">
+            <a class="btn nav__cta" href="#">Kontakt</a>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">.btn .nav__cta</span>
+            <span class="doc-card__desc">Nav CTA · compact 0.625rem×1.25rem padding · 0.875rem label</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 6. NAVIGATION ────────────────────────────────────────────── -->
+    <section id="navigation" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">06 — Components</span>
+        <h2 class="sg-sec__title">Navigation</h2>
+        <p class="sg-sec__lead">
+          Floating glass pill, centered on the viewport, fixed across scroll.
+          Dynamically retints between dark and light variants based on the
+          <span class="sg-code">data-nav-theme</span> attribute on the section
+          currently under it. Auto-hides on scroll-down, reveals on scroll-up.
+        </p>
+      </div>
+
+      <div class="sg-bay">
+        <div class="sg-frame sg-frame--dark">
+          <span class="sg-frame__caption">.nav.is-over-dark · light label on dark surface</span>
+          <div class="sg-mininav">
+            <img class="sg-mininav__logo" src="assets/imgImgi1CcDentaldesign11.png" alt="" />
+            <a class="sg-mininav__cta" href="#">Jetzt anfragen</a>
+          </div>
+        </div>
+        <div class="sg-frame">
+          <span class="sg-frame__caption">.nav.is-over-light · dark label on light surface</span>
+          <div class="sg-mininav sg-mininav--light">
+            <img class="sg-mininav__logo" src="assets/imgImgi1CcDentaldesign11.png" alt="" />
+            <a class="sg-mininav__cta" href="#">Jetzt anfragen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 7. CARDS ─────────────────────────────────────────────────── -->
+    <section id="cards" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">07 — Components</span>
+        <h2 class="sg-sec__title">Cards</h2>
+        <p class="sg-sec__lead">
+          Two card scales — compact <span class="sg-code">.scard</span> (250×250) for the
+          hero floating modules, and wide <span class="sg-code">.wcard</span> for service
+          tiles. Both carry the −45° badge with masked diagonal arrow swap on hover.
+        </p>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Compact card · .scard</h3>
+        <div class="sg-frame sg-frame--dark sg-frame--tall">
+          <span class="sg-frame__caption">Hover to see the −45° badge swap diagonally</span>
+          <a class="scard scard--t1" href="#" style="position:relative;">
+            <div class="scard__media"></div>
+            <div class="scard__badge">
+              <img src="assets/imgFrame1.svg" alt="" />
+            </div>
+            <div class="scard__cap">
+              <h3>Veneers</h3>
+              <p>Form, function, individuelle Lösungen</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Wide service card · .wcard</h3>
+        <div class="sg-frame sg-frame--tall" style="background: var(--white);">
+          <span class="sg-frame__caption">.wcard · brand gradient · 250px tall · fluid width</span>
+          <a class="wcard" href="#" style="max-width: 22.1875rem;">
+            <div class="wcard__media"></div>
+            <div class="wcard__badge">
+              <img src="assets/imgFrame1.svg" alt="" />
+            </div>
+            <div class="wcard__cap">
+              <h3>Präzise Verarbeitung</h3>
+              <p>Höchste Qualität in jedem Detail unserer Arbeit</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Anatomy</h3>
+        <div class="sg-bay-grid-4">
+          <div class="doc-card">
+            <div class="doc-card__preview doc-card__preview--solid" style="min-height: 5rem;">
+              <span class="sg-code">.*__media</span>
+            </div>
+            <div class="doc-card__meta">
+              <span class="doc-card__name">Media layer</span>
+              <span class="doc-card__desc">Absolute, full-bleed background image.</span>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card__preview doc-card__preview--solid" style="min-height: 5rem;">
+              <span class="sg-code">.*__badge</span>
+            </div>
+            <div class="doc-card__meta">
+              <span class="doc-card__name">Badge</span>
+              <span class="doc-card__desc">Top-corner pill · −45° arrow · masked swap.</span>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card__preview doc-card__preview--solid" style="min-height: 5rem;">
+              <span class="sg-code">.*__cap</span>
+            </div>
+            <div class="doc-card__meta">
+              <span class="doc-card__name">Caption</span>
+              <span class="doc-card__desc">Bottom gradient panel · title + description.</span>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card__preview doc-card__preview--solid" style="min-height: 5rem;">
+              <span class="sg-code">a.scard</span>
+            </div>
+            <div class="doc-card__meta">
+              <span class="doc-card__name">Clickable variant</span>
+              <span class="doc-card__desc">Wrap in &lt;a&gt; · inherits all styles + cursor.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 8. ACCORDION ─────────────────────────────────────────────── -->
+    <section id="accordion" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">08 — Components</span>
+        <h2 class="sg-sec__title">Accordion</h2>
+        <p class="sg-sec__lead">
+          Single-open accordion with brand-gradient line indicator. Idle: grey
+          base hairline. Hover: line fills left→right. Active: stays filled.
+          Unhover: line un-fills left→right. Panel reveals via
+          <span class="sg-code">grid-template-rows</span> transition.
+        </p>
+      </div>
+
+      <div class="sg-frame sg-frame--tall">
+        <span class="sg-frame__caption">.dzacc · click items to toggle · hover lines</span>
+        <div style="width: 100%; display: flex; flex-direction: column; gap: 2.5rem;">
+          <div class="dzacc__item is-open" data-acc-item>
+            <div class="dzacc__row">
+              <span class="dzacc__name">Veneers</span>
+              <span class="dzacc__tags">Form &middot; Funktion &middot; Ästhetik</span>
+            </div>
+            <div class="dzacc__panel">
+              <div class="dzacc__panel-in">
+                <div class="dzacc__body" style="padding-bottom: 0;">
+                  <div class="dzacc__desc">
+                    Hauchdünne Keramikschalen für die Frontzähne — präzise gefertigt,
+                    individuell formgegeben, mit dauerhafter ästhetischer Wirkung.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="dzacc__item" data-acc-item>
+            <div class="dzacc__row">
+              <span class="dzacc__name">Kronen</span>
+              <span class="dzacc__tags">Vollkeramik &middot; Metallkeramik</span>
+            </div>
+            <div class="dzacc__panel">
+              <div class="dzacc__panel-in">
+                <div class="dzacc__body" style="padding-bottom: 0;"><div class="dzacc__desc">Tap to open.</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="dzacc__item" data-acc-item>
+            <div class="dzacc__row">
+              <span class="dzacc__name">Brücken</span>
+              <span class="dzacc__tags">Festsitzend &middot; Implantatgetragen</span>
+            </div>
+            <div class="dzacc__panel">
+              <div class="dzacc__panel-in">
+                <div class="dzacc__body" style="padding-bottom: 0;"><div class="dzacc__desc">Tap to open.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 9. STATS & REVIEWS ───────────────────────────────────────── -->
+    <section id="stats" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">09 — Components</span>
+        <h2 class="sg-sec__title">Stats &amp; Reviews</h2>
+        <p class="sg-sec__lead">
+          Two specialized cards: <span class="sg-code">.statcard</span> for
+          percentage/numeric callouts over the stats hero, and
+          <span class="sg-code">.rcard</span> for partner testimonials.
+        </p>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Stat card · .statcard</h3>
+        <div class="sg-frame sg-frame--dark" style="background: #1c2740;">
+          <span class="sg-frame__caption">.statcard · over .s-stats background</span>
+          <div class="statcard">
+            <div class="statcard__inner">
+              <div class="statcard__row">
+                <div class="statcard__num">98%</div>
+                <div class="statcard__ring"></div>
+              </div>
+              <div class="statcard__label">Wiederbestellrate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Review card · .rcard</h3>
+        <div class="sg-frame" style="background: var(--white);">
+          <span class="sg-frame__caption">.rcard · 525×280 · subtle border</span>
+          <div class="rcard" style="width: min(32.8125rem, 100%);">
+            <div class="rcard__head">
+              <div class="rcard__av" style="background: var(--ink-10);"></div>
+              <div class="rcard__meta">
+                <div class="rcard__name">Dr. Lisa Brandt</div>
+                <div class="rcard__stars">
+                  <span style="color: var(--ink); font-size: 1rem;">★★★★★</span>
+                </div>
+              </div>
+            </div>
+            <p class="rcard__quote">
+              "Die Zusammenarbeit verläuft jedes Mal reibungslos — Termintreue, präzise
+              Arbeit, und eine herausragende ästhetische Qualität."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 10. FORMS ────────────────────────────────────────────────── -->
+    <section id="forms" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">10 — Components</span>
+        <h2 class="sg-sec__title">Form Controls</h2>
+        <p class="sg-sec__lead">
+          Pill-shaped inputs (<span class="sg-code">3.125rem</span> radius) with
+          a hairline border that solidifies on focus. Textarea uses the rounded
+          16px panel for multi-line copy.
+        </p>
+      </div>
+
+      <div class="sg-bay-grid-2">
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <div class="abh-form__field abh-form__field--full" style="width: 100%; max-width: 24rem;">
+              <label class="abh-form__label">Name</label>
+              <input class="abh-form__input" type="text" placeholder="Vor- und Nachname" />
+            </div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">.abh-form__input</span>
+            <span class="doc-card__desc">Pill input · 38px tall · focus solidifies border</span>
+          </div>
+        </div>
+
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <div class="abh-form__field abh-form__field--full" style="width: 100%; max-width: 24rem;">
+              <label class="abh-form__label">Leistung</label>
+              <select class="abh-form__select">
+                <option>Bitte wählen</option>
+                <option>Veneers</option>
+                <option>Kronen</option>
+              </select>
+            </div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">.abh-form__select</span>
+            <span class="doc-card__desc">Pill select · chevron via background-image</span>
+          </div>
+        </div>
+
+        <div class="doc-card" style="grid-column: span 2;">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <div class="abh-form__field abh-form__field--full" style="width: 100%; max-width: 38rem;">
+              <label class="abh-form__label">Nachricht</label>
+              <textarea class="abh-form__textarea" rows="4" placeholder="Bitte beschreiben Sie kurz Ihr Anliegen…"></textarea>
+            </div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">.abh-form__textarea</span>
+            <span class="doc-card__desc">Rounded 16px panel · resizable vertical</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 11. BORDERS & RADIUS ─────────────────────────────────────── -->
+    <section id="borders" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">11 — Patterns</span>
+        <h2 class="sg-sec__title">Borders &amp; Radius</h2>
+        <p class="sg-sec__lead">
+          Five canonical radii. Borders are predominantly hairlines —
+          <span class="sg-code">--ink-10</span> over light surfaces,
+          <span class="sg-code">--white-20</span> over dark.
+        </p>
+      </div>
+
+      <div class="sg-bay-grid-4">
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <div class="sg-radius" style="border-radius: 0.25rem;"><span class="sg-radius__lbl">4px</span></div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">0.25rem · 4px</span>
+            <span class="doc-card__desc">Micro · spacing chips · day cells</span>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <div class="sg-radius" style="border-radius: 0.5rem;"><span class="sg-radius__lbl">8px</span></div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">0.5rem · 8px</span>
+            <span class="doc-card__desc">.dzfeat__card · .rcard · .statcard</span>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <div class="sg-radius" style="border-radius: 1rem;"><span class="sg-radius__lbl">16px</span></div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">1rem · 16px</span>
+            <span class="doc-card__desc">.scard · .wcard · .lhero__card · panels</span>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <div class="sg-radius" style="border-radius: 3.125rem;"><span class="sg-radius__lbl">50px</span></div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">3.125rem · 50px</span>
+            <span class="doc-card__desc">Form inputs · pill selects · calendar selected</span>
+          </div>
+        </div>
+        <div class="doc-card" style="grid-column: span 2;">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <div class="sg-radius" style="border-radius: 6.25rem; width: 12rem;"><span class="sg-radius__lbl">100px · full pill</span></div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">6.25rem · 100px</span>
+            <span class="doc-card__desc">.btn · .nav · all pill chrome</span>
+          </div>
+        </div>
+        <div class="doc-card" style="grid-column: span 2;">
+          <div class="doc-card__preview doc-card__preview--solid">
+            <div class="sg-radius" style="border-radius: 50%;"><span class="sg-radius__lbl">circle</span></div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">50%</span>
+            <span class="doc-card__desc">.abh-step__icon · .rcard__av · status dots</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 12. SHADOWS ──────────────────────────────────────────────── -->
+    <section id="shadows" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">12 — Patterns</span>
+        <h2 class="sg-sec__title">Elevation &amp; Shadow</h2>
+        <p class="sg-sec__lead">
+          Three elevation moments in the system: flat (default), button drop
+          shadow, and calendar floating panel — used sparingly to preserve the
+          editorial atmosphere.
+        </p>
+      </div>
+
+      <div class="sg-bay-grid-3">
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid" style="min-height: 12rem;">
+            <div class="sg-shadow">flat</div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">Level 0 · flat</span>
+            <span class="doc-card__desc">Default · no shadow · used on cards, sections</span>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid" style="min-height: 12rem;">
+            <div class="sg-shadow sg-shadow--btn">btn</div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">Level 1 · button</span>
+            <span class="doc-card__desc">drop-shadow(5px 14px 15px rgba(0,0,0,0.06))</span>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div class="doc-card__preview doc-card__preview--solid" style="min-height: 18rem;">
+            <div class="sg-shadow sg-shadow--cal">cal</div>
+          </div>
+          <div class="doc-card__meta">
+            <span class="doc-card__name">Level 2 · calendar / floating</span>
+            <span class="doc-card__desc">Layered ambient shadow · large extruded panel</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 13. ICONS ────────────────────────────────────────────────── -->
+    <section id="icons" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">13 — Patterns</span>
+        <h2 class="sg-sec__title">Icon Set</h2>
+        <p class="sg-sec__lead">
+          SVG icons exported from Figma. The base set lives in
+          <span class="sg-code">assets/imgFrame*.svg</span> and
+          <span class="sg-code">assets/imgGroup*.svg</span>.
+          Default sizes: 16px (chevron), 20px (button arrow), 24px (workflow),
+          32px (social).
+        </p>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">On light surfaces · 20px</h3>
+        <div class="sg-icons">
+          <div class="sg-icon"><img src="assets/imgFrame.svg" alt="" /><span class="sg-icon__lbl">imgFrame</span></div>
+          <div class="sg-icon"><img src="assets/imgFrame1.svg" alt="" /><span class="sg-icon__lbl">imgFrame1</span></div>
+          <div class="sg-icon"><img src="assets/imgFrame2.svg" alt="" /><span class="sg-icon__lbl">imgFrame2</span></div>
+          <div class="sg-icon"><img src="assets/imgFrame3.svg" alt="" /><span class="sg-icon__lbl">imgFrame3</span></div>
+          <div class="sg-icon"><img src="assets/imgFrame4.svg" alt="" /><span class="sg-icon__lbl">imgFrame4</span></div>
+          <div class="sg-icon"><img src="assets/imgFrame5.svg" alt="" /><span class="sg-icon__lbl">imgFrame5</span></div>
+          <div class="sg-icon"><img src="assets/imgFrame6.svg" alt="" /><span class="sg-icon__lbl">imgFrame6</span></div>
+          <div class="sg-icon"><img src="assets/imgWorkflowIcon.svg" alt="" /><span class="sg-icon__lbl">workflow</span></div>
+        </div>
+      </div>
+
+      <div class="sg-sub">
+        <h3 class="sg-sub__title">Process icons · 44px · brand gradient</h3>
+        <div class="sg-bay-grid-3">
+          <div class="doc-card">
+            <div class="doc-card__preview doc-card__preview--solid">
+              <img src="assets/imgAbhStep1.svg" alt="" style="width: 2.75rem; height: 2.75rem;" />
+            </div>
+            <div class="doc-card__meta">
+              <span class="doc-card__name">imgAbhStep1</span>
+              <span class="doc-card__desc">Phone &middot; Anfrage stellen</span>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card__preview doc-card__preview--solid">
+              <img src="assets/imgAbhStep2.svg" alt="" style="width: 2.75rem; height: 2.75rem;" />
+            </div>
+            <div class="doc-card__meta">
+              <span class="doc-card__name">imgAbhStep2</span>
+              <span class="doc-card__desc">Package &middot; Abholung</span>
+            </div>
+          </div>
+          <div class="doc-card">
+            <div class="doc-card__preview doc-card__preview--solid">
+              <img src="assets/imgAbhStep3.svg" alt="" style="width: 2.75rem; height: 2.75rem;" />
+            </div>
+            <div class="doc-card__meta">
+              <span class="doc-card__name">imgAbhStep3</span>
+              <span class="doc-card__desc">Tooth &middot; Lieferung</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 14. RESPONSIVE ───────────────────────────────────────────── -->
+    <section id="responsive" class="sg-sec">
+      <div class="sg-sec__head">
+        <span class="sg-sec__num">14 — Patterns</span>
+        <h2 class="sg-sec__title">Responsive Preview</h2>
+        <p class="sg-sec__lead">
+          Pages are authored to a 1440px canvas and scale proportionally via the
+          fluid root font-size <span class="sg-code">min(100vw/90, 16px)</span>.
+          No layout reflow within the supported range — composition stays
+          locked, only the canvas zoom changes.
+        </p>
+      </div>
+
+      <div class="sg-respo">
+        <div class="sg-respo__card">
+          <div class="sg-respo__bar"></div>
+          <div class="sg-respo__viewport">
+            <div class="sg-respo__skel" style="height: 0.875rem; width: 60%;"></div>
+            <div class="sg-respo__skel" style="height: 6rem;"></div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.5rem;">
+              <div class="sg-respo__skel" style="height: 2.5rem;"></div>
+              <div class="sg-respo__skel" style="height: 2.5rem;"></div>
+              <div class="sg-respo__skel" style="height: 2.5rem;"></div>
+            </div>
+          </div>
+          <div class="sg-respo__meta">
+            <span class="sg-respo__name">Desktop</span>
+            <span class="sg-respo__w">1440 × root 16px</span>
+          </div>
+        </div>
+
+        <div class="sg-respo__card">
+          <div class="sg-respo__bar"></div>
+          <div class="sg-respo__viewport sg-respo__viewport--tab">
+            <div class="sg-respo__skel" style="height: 0.75rem; width: 50%;"></div>
+            <div class="sg-respo__skel" style="height: 5rem;"></div>
+            <div class="sg-respo__skel" style="height: 2.5rem; margin-top: 0.5rem;"></div>
+            <div class="sg-respo__skel" style="height: 2.5rem;"></div>
+          </div>
+          <div class="sg-respo__meta">
+            <span class="sg-respo__name">Tablet</span>
+            <span class="sg-respo__w">820 × root ~9px</span>
+          </div>
+        </div>
+
+        <div class="sg-respo__card">
+          <div class="sg-respo__bar"></div>
+          <div class="sg-respo__viewport sg-respo__viewport--mob">
+            <div class="sg-respo__skel" style="height: 0.5rem; width: 50%;"></div>
+            <div class="sg-respo__skel" style="height: 3rem;"></div>
+            <div class="sg-respo__skel" style="height: 1.5rem; margin-top: 0.5rem;"></div>
+            <div class="sg-respo__skel" style="height: 1.5rem;"></div>
+            <div class="sg-respo__skel" style="height: 1.5rem;"></div>
+          </div>
+          <div class="sg-respo__meta">
+            <span class="sg-respo__name">Mobile</span>
+            <span class="sg-respo__w">390 × root ~4.3px</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Footer ───────────────────────────────────────────────────── -->
+    <div class="sg-foot">
+      <span>CC Dental Design · Style Guide</span>
+      <span>v1.0.0 · LUMOS Framework · Token-driven UI</span>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/SplitText.min.js"></script>
+<script src="assets/js/global.js"></script>
+
+<!-- Minimal page-scoped JS: sidebar scroll-spy -->
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.sg-nav__link[href^="#"]'));
+    if (!links.length) return;
+    var sections = links.map(function (l) {
+      var id = l.getAttribute('href').slice(1);
+      return { link: l, el: document.getElementById(id) };
+    }).filter(function (s) { return s.el; });
+    if (!sections.length) return;
+
+    var ticking = false;
+    function update() {
+      var probe = window.scrollY + 120;
+      var current = sections[0];
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].el.offsetTop <= probe) current = sections[i];
+      }
+      links.forEach(function (l) { l.classList.remove('is-active'); });
+      current.link.classList.add('is-active');
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+</body>
+</html>

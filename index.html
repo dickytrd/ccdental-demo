@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/png" href="assets/favicon-cc-dental.png" />
+<title>CC Dental Design — Individuelle Zahnlösungen</title>
+
+<!--
+  ============================================================================
+  CC Dental Design — Figma node 188:253 ("Home", 1440×6903)
+  • Pixel-faithful build on Lumos conventions (1rem = 16px @ 1440).
+  • Single global stylesheet (assets/css/global.css) + global JS
+    (assets/js/global.js) shared across all 5 pages.
+  ============================================================================
+-->
+
+<link rel="stylesheet" href="assets/css/global.css" />
+</head>
+<body>
+
+<!-- Nav: direct child of <body> (out of any clip-path/transform/filter
+     ancestor) so its position:fixed anchors to the viewport on scroll. -->
+<nav class="nav" aria-label="Hauptnavigation">
+  <a class="nav__logo-link" href="index.html" aria-label="CC Dental Design — Startseite"><img class="nav__logo" src="assets/imgImgi1CcDentaldesign11.png" alt="CC Dental Design" /></a>
+  <div class="nav__links">
+    <a class="nav__link" href="leistungen.html">Leistungen<img class="nav__chevron" src="assets/imgFrame1.svg" alt="" /></a>
+    <a class="nav__link" href="digitale-zahntechnik.html">Digitale Zahntechnik</a>
+    <a class="nav__link" href="uber-unser-labor.html">Über unser Labor</a>
+    <a class="nav__link" href="abholservice.html">Abholservice</a>
+  </div>
+  <a class="btn btn--light nav__cta" href="#kontakt">Jetzt anfragen</a>
+</nav>
+
+<div class="page-wrapper">
+  <main class="main-wrapper">
+
+    <!-- ===================== SECTION 1 — HERO (188:254) ===================== -->
+    <section class="section hero" data-screen-label="01 Hero" data-nav-theme="dark">
+      <img class="hero__img" src="assets/imgImage90.png" alt="" />
+      <div class="hero__glow1"><img src="assets/imgEllipse8.svg" alt="" /></div>
+      <div class="hero__glow2"><img src="assets/imgEllipse10.svg" alt="" /></div>
+
+      <div class="hero__head">
+        <h1 class="hero__title heading">
+          <span class="dim">Individuelle</span><br />Zahnlösungen.
+        </h1>
+        <p class="hero__sub">Ein Dentallabor an der Schnittstelle von CAD/CAM und Zahntechnik-Handwerk. Jede Arbeit auf den Patient zugeschnitten, in direkter Abstimmung mit der Praxis.</p>
+        <a class="btn btn--light" href="leistungen.html">Leistungen entdecken<img class="btn__icon" src="assets/imgFrame.svg" alt="" /></a>
+      </div>
+
+      <div class="hero__quote">
+        <q>„Ich habe selten ein Labor erlebt, das Vollkeramik so konsequent auf Restaurations-Niveau bringt. Von der Schichtung bis zur Glasur merkt man jedes Detail."</q>
+        <cite>Dr. Plieder, Zahnarzt Troisdorf</cite>
+      </div>
+
+      <div class="hero__cards">
+        <a class="scard scard--t1" href="leistungen.html#veneers">
+          <div class="scard__media">
+            <img src="assets/imgImage91.png" alt="Veneers"
+              style="left:-7.81rem;top:-4.2775rem;width:27.9325rem;height:20.8125rem;transform:rotate(-9.75deg);transform-origin:center;" />
+          </div>
+          <div class="scard__cap"><h3>Veneers</h3><p>Hauchdünne Vollkeramik-Schalen, individuell geschichtet auf Form, Farbe und Lichtverhalten der natürlichen Zähne.</p></div>
+          <div class="scard__badge" style="left:12.25rem;"><img src="assets/imgGroup39500.svg" alt="" /></div>
+        </a>
+        <a class="scard scard--t2" href="leistungen.html#smile-design">
+          <div class="scard__media">
+            <img src="assets/imgImage92.png" alt="Smile-Design"
+              style="left:-4.3125rem;top:-1.6875rem;width:24.125rem;height:18.0625rem;" />
+          </div>
+          <div class="scard__cap"><h3>Smile-Design</h3><p>Digitale Visualisierung des Endergebnisses, bevor der erste Schliff fällt. Der Patient entscheidet mit, statt zu hoffen.</p></div>
+          <div class="scard__badge" style="left:12.25rem;"><img src="assets/imgGroup39501.svg" alt="" /></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2 — Fortschrittliches Zahndesign (188:308) ============ -->
+    <section class="section s-work" id="digitale" data-screen-label="02 Workflow" data-nav-theme="light">
+      <div class="s-work__top">
+        <p class="s-work__kicker">Zuverlässige digitale Workflows für moderne Zahnarztpraxen</p>
+        <div class="s-work__head">
+          <h2 class="s-work__title scrub-fill"><span>Fortschrittliches digitales Zahndesign </span><span class="dim">für konsistente, hochwertige Ergebnisse</span></h2>
+          <a class="btn btn--blue" href="#kontakt">Jetzt anfragen<img class="btn__icon" src="assets/imgFrame2.svg" alt="" /></a>
+        </div>
+      </div>
+      <div class="s-work__grid">
+        <figure class="s-work__cell"><img src="assets/imgImage111.png" alt="" style="width:36.75rem;height:21.875rem;" /></figure>
+        <figure class="s-work__cell"><img src="assets/imgImage109.png" alt="" style="width:33.125rem;height:22.125rem;" /></figure>
+        <figure class="s-work__cell"><img src="assets/imgImage110.png" alt="" style="width:38rem;height:22.5625rem;top:calc(50% + 0.03rem);" /></figure>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3 — Zahntechnische Lösungen (188:325) ============ -->
+    <section class="section s-serv" id="leistungen" data-screen-label="03 Leistungen" data-nav-theme="light">
+      <div class="s-serv__left">
+        <h2 class="s-serv__title heading">Zahntechnische Lösungen</h2>
+        <div class="s-serv__lblk">
+          <p class="s-serv__lead">Unsere Leistungen verbinden digitale Workflows mit handwerklicher Präzision, um zuverlässige und hochwertige Ergebnisse für jede Versorgung zu liefern.</p>
+          <a class="btn btn--blue" href="leistungen.html">Mehr Details zu Leistungen<img class="btn__icon" src="assets/imgFrame2.svg" alt="" /></a>
+        </div>
+      </div>
+      <div class="s-serv__right">
+        <div class="s-serv__row">
+          <a class="wcard" href="leistungen.html#veneers">
+            <div class="wcard__media"><img src="assets/imgImage91.png" alt="Veneers" style="left:-5.94rem;top:-7.5rem;width:27.9325rem;height:20.8125rem;transform:rotate(-16.44deg);transform-origin:center;" /></div>
+            <div class="wcard__cap"><h3>Veneers</h3><p>Hochpräzise keramische Verblendschalen mit natürlicher Ästhetik.</p></div>
+            <div class="wcard__badge"><img src="assets/imgGroup39500.svg" alt="" /></div>
+          </a>
+          <a class="wcard" href="leistungen.html#kronen">
+            <div class="wcard__media"><img src="mpdpihnh-kronen-teeth.png" alt="Kronen" style="left:4.4375rem;top:0.1875rem;width:15.375rem;height:14.125rem;object-position:bottom;" /></div>
+            <div class="wcard__cap"><h3>Kronen</h3><p>Langlebige und ästhetische Versorgungen für höchste Ansprüche.</p></div>
+            <div class="wcard__badge"><img src="assets/imgGroup39500.svg" alt="" /></div>
+          </a>
+        </div>
+        <div class="s-serv__row">
+          <a class="wcard" href="leistungen.html#bruecken">
+            <div class="wcard__media"><img src="mpdpihn9-brucken-teeth.png" alt="Brücken" style="left:-2.75rem;top:-4.5625rem;width:26.073rem;height:19.4678rem;transform:rotate(4.82deg);transform-origin:center;" /></div>
+            <div class="wcard__cap"><h3>Brücken</h3><p>Hochpräzise keramische Verblendschalen mit natürlicher Ästhetik.</p></div>
+            <div class="wcard__badge"><img src="assets/imgGroup39502.svg" alt="" /></div>
+          </a>
+          <a class="wcard" href="leistungen.html#implantate">
+            <div class="wcard__media"><img src="assets/imgImage119.png" alt="Implantatversorgung" style="left:-2.25rem;top:-3.875rem;width:25.625rem;height:19.125rem;" /></div>
+            <div class="wcard__cap"><h3>Implantatversorgung</h3><p>Hochpräzise keramische Verblendschalen mit natürlicher Ästhetik.</p></div>
+            <div class="wcard__badge"><img src="assets/imgGroup39502.svg" alt="" /></div>
+          </a>
+        </div>
+        <div class="s-serv__row">
+          <a class="wcard" href="leistungen.html#planung">
+            <div class="wcard__media"><img src="assets/imgImage92.png" alt="Digitale Planung" style="left:-2.4375rem;top:-4.125rem;width:27rem;height:20.125rem;" /></div>
+            <div class="wcard__cap"><h3>Digitale Planung</h3><p>Hochpräzise keramische Verblendschalen mit natürlicher Ästhetik.</p></div>
+            <div class="wcard__badge"><img src="assets/imgGroup39502.svg" alt="" /></div>
+          </a>
+          <a class="wcard" href="leistungen.html#individuell">
+            <div class="wcard__media"><img src="assets/imgImage120.png" alt="Individuelle Arbeiten" style="left:-1.0425rem;top:-3.7425rem;width:22.625rem;height:16.875rem;transform:rotate(-5.59deg);transform-origin:center;" /></div>
+            <div class="wcard__cap"><h3>Individuelle Arbeiten</h3><p>Hochpräzise keramische Verblendschalen mit natürlicher Ästhetik.</p></div>
+            <div class="wcard__badge"><img src="assets/imgGroup39502.svg" alt="" /></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4 — Was uns auszeichnet (188:399) ============ -->
+    <section class="section s-stats" id="labor" data-screen-label="04 Vorteile" data-nav-theme="dark">
+      <div class="s-stats__bg"><img src="assets/imgImage112.png" alt="" /></div>
+      <div class="s-stats__intro">
+        <h2 class="s-stats__title heading">Was uns auszeichnet</h2>
+        <p class="s-stats__lead">Digitale Prozesse und zahntechnische Präzision ermöglichen konstante Qualität und verlässliche Ergebnisse für jede Versorgung.</p>
+      </div>
+      <div class="s-stats__list" id="countup">
+        <article class="statcard">
+          <div class="statcard__inner">
+            <div class="statcard__row"><div class="statcard__num" data-count="100" data-suffix="%">0%</div><div class="statcard__ring"></div></div>
+            <div class="statcard__label">Digitale Prozesskette</div>
+          </div>
+        </article>
+        <article class="statcard">
+          <div class="statcard__inner">
+            <div class="statcard__row"><div class="statcard__num" data-count="98" data-suffix="%">0%</div><div class="statcard__ring"></div></div>
+            <div class="statcard__label">Präzision in der Umsetzung</div>
+          </div>
+        </article>
+        <article class="statcard">
+          <div class="statcard__inner">
+            <div class="statcard__row"><div class="statcard__num" data-count="95" data-suffix="%">0%</div><div class="statcard__ring"></div></div>
+            <div class="statcard__label">Termintreue Lieferung</div>
+          </div>
+        </article>
+        <article class="statcard">
+          <div class="statcard__inner">
+            <div class="statcard__row"><div class="statcard__num" data-count="100" data-suffix="%">0%</div><div class="statcard__ring"></div></div>
+            <div class="statcard__label">Fokus auf Zusammenarbeit</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 5 — Das sagen unsere Partner-Praxen (188:429) ============ -->
+    <section class="section s-rev" data-screen-label="05 Referenzen" data-nav-theme="light">
+      <h2 class="s-rev__title heading">Das sagen unsere Partner-Praxen</h2>
+      <div class="s-rev__rows">
+        <div class="s-rev__row">
+          <article class="rcard rcard--wide">
+            <div class="rcard__head">
+              <div class="rcard__av"><img src="assets/imgImage115.png" alt="" style="width:5.125rem;height:3.875rem;" /></div>
+              <div class="rcard__meta">
+                <div class="rcard__name">Dr. Fischer</div>
+                <div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div>
+              </div>
+            </div>
+            <p class="rcard__quote">„Die Passgenauigkeit und die gleichbleibend hohe Qualität sorgen dafür, dass wir uns bei jedem Fall auf die Ergebnisse verlassen können.“</p>
+          </article>
+          <article class="rcard">
+            <div class="rcard__head">
+              <div class="rcard__av"><img src="assets/imgImage114.png" alt="" style="width:5.625rem;height:3.75rem;left:calc(50% + 0.03rem);" /></div>
+              <div class="rcard__meta">
+                <div class="rcard__name">Dr. Müller</div>
+                <div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div>
+              </div>
+            </div>
+            <p class="rcard__quote">„Die Zusammenarbeit ist durchgehend effizient und die Ergebnisse überzeugen mit konstanter Qualität auf höchstem Niveau. Besonders die Präzision macht den Unterschied im Alltag.“</p>
+          </article>
+          <article class="rcard">
+            <div class="rcard__head">
+              <div class="rcard__av"><img src="assets/imgImage116.png" alt="" style="width:5.125rem;height:3.875rem;" /></div>
+              <div class="rcard__meta">
+                <div class="rcard__name">Dr. Alexa</div>
+                <div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div>
+              </div>
+            </div>
+            <p class="rcard__quote">„Dank der digitalen Planung gewinnen wir nicht nur wertvolle Zeit, sondern erhalten auch äußerst präzise und verlässliche Ergebnisse für jede einzelne Versorgung.“</p>
+          </article>
+        </div>
+        <div class="s-rev__row">
+          <article class="rcard">
+            <div class="rcard__head">
+              <div class="rcard__av"></div>
+              <div class="rcard__meta">
+                <div class="rcard__name rcard__name--reg">Dr. Müller</div>
+                <div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div>
+              </div>
+            </div>
+            <p class="rcard__quote">„Zuverlässige Kommunikation, klare Prozesse und eine schnelle Umsetzung machen die Zusammenarbeit besonders angenehm und planbar für unsere Praxis.“</p>
+          </article>
+          <article class="rcard">
+            <div class="rcard__head">
+              <div class="rcard__av"><img src="assets/imgImage115.png" alt="" style="width:5.125rem;height:3.875rem;" /></div>
+              <div class="rcard__meta">
+                <div class="rcard__name">Praxis Dr. Klein</div>
+                <div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div>
+              </div>
+            </div>
+            <p class="rcard__quote">„Vom Abholservice bis zur fertigen Arbeit läuft alles strukturiert und reibungslos. Die Abläufe sind klar definiert und jederzeit nachvollziehbar.“</p>
+          </article>
+          <article class="rcard">
+            <div class="rcard__head">
+              <div class="rcard__av"><img src="assets/imgImage115.png" alt="" style="width:5.125rem;height:3.875rem;" /></div>
+              <div class="rcard__meta">
+                <div class="rcard__name">Dr. Schneider</div>
+                <div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div>
+              </div>
+            </div>
+            <p class="rcard__quote">„Die digitale Planung spart uns spürbar Zeit und sorgt gleichzeitig für sehr präzise und zuverlässige Ergebnisse bei jeder einzelnen Versorgung.“</p>
+          </article>
+          <article class="rcard">
+            <div class="rcard__head">
+              <div class="rcard__av"><img src="assets/imgImage121.png" alt="" style="width:5.125rem;height:3.875rem;" /></div>
+              <div class="rcard__meta">
+                <div class="rcard__name">Dr. Zania</div>
+                <div class="rcard__stars"><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /><img src="assets/imgFrame3.svg" alt="" /></div>
+              </div>
+            </div>
+            <p class="rcard__quote">„Durch die digitale Planung sparen wir nicht nur Zeit, sondern erzielen auch äußerst präzise und zuverlässige Ergebnisse in jeder Phase der Versorgung.“</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 6 — CC Dental Design (188:560) ============ -->
+    <section class="section s-about" id="abholservice" data-screen-label="06 Über uns" data-nav-theme="light">
+      <div class="s-about__collage">
+        <div class="s-about__blk s-about__blk--a"></div>
+        <div class="s-about__blk s-about__blk--b"></div>
+        <div class="s-about__photo"><img src="assets/imgImage122.png" alt="" /></div>
+      </div>
+      <div class="s-about__text">
+        <div class="s-about__tblk">
+          <h2 class="s-about__title heading">CC Dental Design </h2>
+          <p class="s-about__body">Als modernes Dentallabor verbinden wir digitale Technologien mit handwerklicher Expertise, um präzise und zuverlässige Ergebnisse für Zahnarztpraxen zu liefern. Unser Fokus liegt auf Qualität, Effizienz und einer partnerschaftlichen Zusammenarbeit.</p>
+        </div>
+        <a class="btn btn--blue" href="uber-unser-labor.html">Mehr über uns<img class="btn__icon" src="assets/imgFrame2.svg" alt="" /></a>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 7 — CTA (188:575) ============ -->
+    <section class="section s-cta" id="kontakt" data-screen-label="07 CTA" data-nav-theme="light">
+      <div class="s-cta__glow s-cta__glow--a"><img src="assets/imgEllipse11.svg" alt="" /></div>
+      <div class="s-cta__glow s-cta__glow--b"><img src="assets/imgEllipse12.svg" alt="" /></div>
+      <div class="s-cta__card">
+        <div class="s-cta__photo"><div class="rot"><img src="assets/imgImage92.png" alt="" /></div></div>
+        <div class="s-cta__glow-in"><img src="assets/imgEllipse9.svg" alt="" /></div>
+        <div class="s-cta__glow-in2"><img src="assets/imgEllipse13.svg" alt="" /></div>
+        <div class="s-cta__vignette"></div>
+        <div class="s-cta__content">
+          <div class="s-cta__tblk">
+            <h2 class="s-cta__title heading">Starten Sie Ihr nächstes Projekt.</h2>
+            <p class="s-cta__sub">Senden Sie uns Ihren Fall oder kontaktieren Sie unser Team für eine direkte Abstimmung und zuverlässige Ergebnisse.</p>
+          </div>
+          <a class="btn btn--light" href="#kontakt">Jetzt anfragen<img class="btn__icon" src="assets/imgFrame.svg" alt="" /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 8 — FOOTER (188:592) ============ -->
+    <footer class="section s-foot" data-screen-label="08 Footer" data-nav-theme="dark">
+      <img class="s-foot__wm" src="assets/logo-footer-wm.png" alt="" />
+      <div class="s-foot__top">
+        <img class="s-foot__logo" src="assets/logo-footer.png" alt="CC Dental Design" />
+        <div class="s-foot__social">
+          <img src="assets/imgFrame4.svg" alt="Instagram" />
+          <img src="assets/imgFrame5.svg" alt="LinkedIn" />
+          <img src="assets/imgFrame6.svg" alt="E-Mail" />
+        </div>
+      </div>
+      <div class="s-foot__rule"></div>
+      <div class="s-foot__cols">
+        <div class="s-foot__col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="leistungen.html">Leistungen</a></li>
+            <li><a href="digitale-zahntechnik.html">Digitale Zahntechnik</a></li>
+            <li><a href="abholservice.html">Abholservice</a></li>
+            <li><a href="abholservice.html#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="s-foot__col">
+          <h4>Leistungen</h4>
+          <ul><li>Veneers</li><li>Kronen</li><li>Brücken</li><li>Implantatversorgung</li><li>Digitale Planung</li><li>Individuelle Arbeiten</li></ul>
+        </div>
+        <div class="s-foot__col">
+          <h4>Unternehmen</h4>
+          <ul><li>Über uns</li><li>Unsere Arbeitsweise</li><li>Qualitätsanspruch</li></ul>
+        </div>
+      </div>
+      <div class="s-foot__bottom">
+        <div class="s-foot__copy">©2025 CC Dental Design. Alle Rechte vorbehalten.</div>
+        <div class="s-foot__legal"><span>Datenschutz</span><span>Impressum</span></div>
+      </div>
+    </footer>
+
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="assets/js/global.js"></script>
+</body>
+</html>

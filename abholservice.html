@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/png" href="assets/favicon-cc-dental.png" />
+<title>Abholservice — CC Dental Design</title>
+
+<!--
+  ============================================================================
+  CC Dental Design — Abholservice (Figma node 188:1712, 1440×3147)
+  • Pixel-faithful from Figma Dev Mode MCP.
+  • Single global stylesheet + JS (assets/css/global.css + assets/js/global.js)
+    shared across all 5 pages.
+  ============================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&display=swap" />
+<link rel="stylesheet" href="assets/css/global.css" />
+</head>
+<body>
+
+<!-- Nav: direct child of <body> so its position:fixed anchors to viewport. -->
+<nav class="nav nav--light" aria-label="Hauptnavigation">
+  <a class="nav__logo-link" href="index.html" aria-label="CC Dental Design — Startseite"><img class="nav__logo" src="assets/imgImgi1CcDentaldesign11.png" alt="CC Dental Design" /></a>
+  <div class="nav__links">
+    <a class="nav__link" href="leistungen.html">Leistungen<img class="nav__chevron" src="assets/imgFrame1.svg" alt="" /></a>
+    <a class="nav__link" href="digitale-zahntechnik.html">Digitale Zahntechnik</a>
+    <a class="nav__link" href="uber-unser-labor.html">Über unser Labor</a>
+    <a class="nav__link" href="abholservice.html" aria-current="page">Abholservice</a>
+  </div>
+  <a class="btn btn--light nav__cta" href="#kontakt">Jetzt anfragen</a>
+</nav>
+
+<div class="page-wrapper">
+  <main class="main-wrapper">
+
+    <!-- ============ SECTION 1 — HERO (188:1713 — reused .lhero) ============ -->
+    <section class="section lhero abh-hero" data-screen-label="01 Hero" data-nav-theme="light">
+      <div class="lhero__head">
+        <h1 class="lhero__title heading">Effizienter Abholservice</h1>
+        <p class="lhero__sub">Unser Abholservice ermöglicht eine zuverlässige und unkomplizierte Zusammenarbeit zwischen Praxis und Labor für effiziente digitale Workflows.</p>
+      </div>
+
+      <div class="lhero__card">
+        <img src="assets/imgImage126.png" alt="Abholservice" />
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2 — ABLAUF EINER ZUSAMMENARBEIT (188:1738) ============ -->
+    <section class="section abh-steps" data-screen-label="02 Ablauf" data-nav-theme="light">
+      <h2 class="abh-steps__head heading">Ablauf einer Zusammenarbeit</h2>
+
+      <div class="abh-steps__row">
+        <!-- Dashed connector line (stroke-dasharray 8 8) — clip-path animates the reveal -->
+        <div class="abh-steps__line" aria-hidden="true">
+          <svg viewBox="0 0 782 1" preserveAspectRatio="none">
+            <line x1="0" y1="0.5" x2="782" y2="0.5"
+                  stroke="#292D35" stroke-opacity="0.3"
+                  stroke-dasharray="8 8" />
+          </svg>
+        </div>
+
+        <div class="abh-step">
+          <div class="abh-step__icon"><img src="assets/imgAbhStep1.svg" alt="" /></div>
+          <div class="abh-step__text">
+            <h3 class="abh-step__title">1) Anfrage senden</h3>
+            <p class="abh-step__desc">Kontaktieren Sie unser Team und stimmen Sie die Abholung unkompliziert mit uns ab.</p>
+          </div>
+        </div>
+
+        <div class="abh-step">
+          <div class="abh-step__icon"><img src="assets/imgAbhStep2.svg" alt="" /></div>
+          <div class="abh-step__text">
+            <h3 class="abh-step__title">2) Abholung vor Ort</h3>
+            <p class="abh-step__desc">Wir holen die zahntechnischen Arbeiten direkt in Ihrer Praxis zuverlässig ab.</p>
+          </div>
+        </div>
+
+        <div class="abh-step">
+          <div class="abh-step__icon"><img src="assets/imgAbhStep3.svg" alt="" /></div>
+          <div class="abh-step__text">
+            <h3 class="abh-step__title">3) Digitale Umsetzung</h3>
+            <p class="abh-step__desc">Nach der Bearbeitung erhalten Sie präzise Ergebnisse und eine zuverlässige Rücksendung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3 — JETZT KONTAKTIEREN (188:1763) ============ -->
+    <section class="section abh-form" id="kontakt" data-screen-label="03 Kontakt" data-nav-theme="light">
+      <h2 class="abh-form__head heading">Jetzt Kontaktieren</h2>
+
+      <div class="abh-form__row">
+        <!-- Date picker (visual, Manrope font, March 2026 with day 2 selected) -->
+        <div class="abh-cal" aria-hidden="true">
+          <div class="abh-cal__inner">
+            <div class="abh-cal__head">
+              <button type="button" class="abh-cal__chev" aria-label="Vorheriger Monat">
+                <svg viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 11L1 6L5 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="abh-cal__month">March de 2026</div>
+              <button type="button" class="abh-cal__chev abh-cal__chev--next" aria-label="Nächster Monat">
+                <svg viewBox="0 0 6 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 11L1 6L5 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="abh-cal__dow">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+              <span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div class="abh-cal__weeks">
+              <div class="abh-cal__week">
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">23</span></button>
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">24</span></button>
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">25</span></button>
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">26</span></button>
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">27</span></button>
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">28</span></button>
+                <button class="abh-cal__day abh-cal__day--dot"><span class="abh-cal__day-num">1</span></button>
+              </div>
+              <div class="abh-cal__week">
+                <button class="abh-cal__day abh-cal__day--sel"><span class="abh-cal__day-num">2</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">3</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">4</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">5</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">6</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">7</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">8</span></button>
+              </div>
+              <div class="abh-cal__week">
+                <button class="abh-cal__day"><span class="abh-cal__day-num">9</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">10</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">11</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">12</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">13</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">14</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">15</span></button>
+              </div>
+              <div class="abh-cal__week">
+                <button class="abh-cal__day"><span class="abh-cal__day-num">16</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">17</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">18</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">19</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">20</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">21</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">22</span></button>
+              </div>
+              <div class="abh-cal__week">
+                <button class="abh-cal__day"><span class="abh-cal__day-num">23</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">24</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">25</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">26</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">27</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">28</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">29</span></button>
+              </div>
+              <div class="abh-cal__week">
+                <button class="abh-cal__day"><span class="abh-cal__day-num">30</span></button>
+                <button class="abh-cal__day"><span class="abh-cal__day-num">31</span></button>
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">1</span></button>
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">2</span></button>
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">3</span></button>
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">4</span></button>
+                <button class="abh-cal__day abh-cal__day--muted"><span class="abh-cal__day-num">5</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="abh-form__fields" novalidate>
+          <div class="abh-form__grid">
+            <div class="abh-form__pair">
+              <div class="abh-form__field abh-form__field--half">
+                <label class="abh-form__label" for="praxis">Praxisname</label>
+                <input class="abh-form__input" id="praxis" name="praxis" type="text" placeholder="Name der Praxis" />
+              </div>
+              <div class="abh-form__field abh-form__field--half">
+                <label class="abh-form__label" for="ansprech">Ansprechpartner</label>
+                <input class="abh-form__input" id="ansprech" name="ansprech" type="text" placeholder="Ihr Name" />
+              </div>
+            </div>
+
+            <div class="abh-form__pair">
+              <div class="abh-form__field abh-form__field--half">
+                <label class="abh-form__label" for="email">E-Mail</label>
+                <input class="abh-form__input" id="email" name="email" type="email" placeholder="Ihre E-Mail-Adresse" />
+              </div>
+              <div class="abh-form__field abh-form__field--half">
+                <label class="abh-form__label" for="phone">Telefonnummer</label>
+                <input class="abh-form__input" id="phone" name="phone" type="tel" placeholder="Ihre Telefonnummer" />
+              </div>
+            </div>
+
+            <div class="abh-form__field abh-form__field--full">
+              <label class="abh-form__label" for="address">Abholadresse</label>
+              <input class="abh-form__input" id="address" name="address" type="text" placeholder="Adresse für die Abholung" />
+            </div>
+
+            <div class="abh-form__pair">
+              <div class="abh-form__field abh-form__field--half">
+                <label class="abh-form__label" for="termin">Gewünschter Termin</label>
+                <input class="abh-form__input" id="termin" name="termin" type="text" placeholder="Datum &amp; Uhrzeit eintragen" />
+              </div>
+              <div class="abh-form__field abh-form__field--half">
+                <label class="abh-form__label" for="service">Service auswählen</label>
+                <select class="abh-form__select" id="service" name="service" defaultValue="veneers">
+                  <option value="veneers">Veneers</option>
+                  <option value="kronen">Kronen</option>
+                  <option value="bruecken">Brücken</option>
+                  <option value="implantat">Implantatversorgung</option>
+                  <option value="planung">Digitale Planung</option>
+                  <option value="individuell">Individuelle Arbeiten</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="abh-form__field abh-form__field--full">
+              <label class="abh-form__label" for="message">Nachricht</label>
+              <textarea class="abh-form__textarea" id="message" name="message" placeholder="Weitere Informationen oder besondere Anforderungen"></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn--blue abh-form__submit" type="submit">
+            Absenden<img class="btn__icon" src="assets/imgFrame2.svg" alt="" />
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER (188:1811 — reused .s-foot) ============ -->
+    <footer class="section s-foot" data-screen-label="04 Footer" data-nav-theme="dark">
+      <img class="s-foot__wm" src="assets/logo-footer-wm.png" alt="" />
+      <div class="s-foot__top">
+        <img class="s-foot__logo" src="assets/logo-footer.png" alt="CC Dental Design" />
+        <div class="s-foot__social">
+          <img src="assets/imgFrame4.svg" alt="Instagram" />
+          <img src="assets/imgFrame5.svg" alt="LinkedIn" />
+          <img src="assets/imgFrame6.svg" alt="E-Mail" />
+        </div>
+      </div>
+      <div class="s-foot__rule"></div>
+      <div class="s-foot__cols">
+        <div class="s-foot__col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="leistungen.html">Leistungen</a></li>
+            <li><a href="digitale-zahntechnik.html">Digitale Zahntechnik</a></li>
+            <li><a href="abholservice.html">Abholservice</a></li>
+            <li><a href="abholservice.html#kontakt">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="s-foot__col">
+          <h4>Leistungen</h4>
+          <ul><li>Veneers</li><li>Kronen</li><li>Brücken</li><li>Implantatversorgung</li><li>Digitale Planung</li><li>Individuelle Arbeiten</li></ul>
+        </div>
+        <div class="s-foot__col">
+          <h4>Unternehmen</h4>
+          <ul><li>Über uns</li><li>Unsere Arbeitsweise</li><li>Qualitätsanspruch</li></ul>
+        </div>
+      </div>
+      <div class="s-foot__bottom">
+        <div class="s-foot__copy">©2025 CC Dental Design. Alle Rechte vorbehalten.</div>
+        <div class="s-foot__legal"><span>Datenschutz</span><span>Impressum</span></div>
+      </div>
+    </footer>
+
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="assets/js/global.js"></script>
+
+</body>
+</html>
