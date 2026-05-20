@@ -170,6 +170,59 @@
     });
   }());
 
+  /* ---- Mobile hamburger menu — inject button + toggle ---------------- */
+  (function setupHamburger() {
+    var navs = document.querySelectorAll('.nav');
+    if (!navs.length) return;
+
+    navs.forEach(function (nav) {
+      if (nav.querySelector('.nav__burger')) return;
+
+      var burger = document.createElement('button');
+      burger.type = 'button';
+      burger.className = 'nav__burger';
+      burger.setAttribute('aria-label', 'Menu öffnen');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.innerHTML =
+        '<span class="nav__burger-line"></span>' +
+        '<span class="nav__burger-line"></span>' +
+        '<span class="nav__burger-line"></span>';
+
+      var cta = nav.querySelector('.nav__cta');
+      if (cta) nav.insertBefore(burger, cta); else nav.appendChild(burger);
+      nav.classList.add('has-burger');
+
+      function close() {
+        nav.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Menu öffnen');
+        document.body.classList.remove('nav-open');
+      }
+      function open() {
+        nav.classList.add('is-open');
+        burger.setAttribute('aria-expanded', 'true');
+        burger.setAttribute('aria-label', 'Menu schließen');
+        document.body.classList.add('nav-open');
+      }
+
+      burger.addEventListener('click', function () {
+        nav.classList.contains('is-open') ? close() : open();
+      });
+
+      nav.querySelectorAll('.nav__links .nav__link').forEach(function (link) {
+        link.addEventListener('click', close);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) close();
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 992 && nav.classList.contains('is-open')) close();
+      });
+    });
+  }());
+
   /* ---- Static fallback for abh-steps if GSAP is missing --------------- */
   if (!window.gsap) {
     document.querySelectorAll('.abh-steps__line').forEach(function (l) { l.classList.add('is-drawn'); });
