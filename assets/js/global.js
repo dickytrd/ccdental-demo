@@ -189,7 +189,12 @@
         '<span class="nav__burger-line"></span>';
 
       var cta = nav.querySelector('.nav__cta');
-      if (cta) nav.insertBefore(burger, cta); else nav.appendChild(burger);
+      if (cta) {
+        var next = cta.nextSibling;
+        nav.insertBefore(burger, next);
+      } else {
+        nav.appendChild(burger);
+      }
       nav.classList.add('has-burger');
 
       function close() {

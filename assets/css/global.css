@@ -49,6 +49,7 @@
 html { font-size: min(calc(100vw / 90), 16px); overflow-x: clip; }
 
 body {
+  overflow-x: hidden;
   background: var(--white);
   color: var(--ink);
   font-family: var(--font);
@@ -1264,6 +1265,8 @@ a.scard, a.wcard { cursor: pointer; color: inherit; }
     transition: color 0.45s ease, border-color 0.45s ease;
   }
   .nav.is-over-light .nav__burger { color: var(--ink); }
+  .nav__cta { order: 1; }
+  .nav__burger { order: 2; margin-left: 0.75rem; border: none; }
   .nav__burger:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .nav__burger-line {
     display: block;
